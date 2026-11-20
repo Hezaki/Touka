@@ -35,17 +35,10 @@
         spawn-at-startup "udiskie"
         spawn-at-startup "zen-twilight"
         spawn-at-startup "AyuGram"
-        spawn-at-startup "equibop"
-        spawn-at-startup "steam"
-        spawn-at-startup "Throne -tray"
-        spawn-sh-at-startup r#"
-          tmux new-session -d -s main $SHELL                \; \
-               new-window nvim                              \; \
-               new-window nvim +'Obsidian quick_switch'     \; \
-               new-window btop                              \; \
-               new-window wiremix                           \; \
-               select-window -t 1
-        "#
+        // spawn-at-startup "equibop"
+        spawn-at-startup "steam -silent"
+        spawn-sh-at-startup "Throne -tray"
+        spawn-sh-at-startup "tmux new-session -d -s main $SHELL"
 
         environment {
           DISPLAY ":0"
@@ -111,7 +104,7 @@
         }
 
         layer-rule {
-          match namespace="^noctalia-(notification-[^\"]+||dock|panel|attached-panel|osd)$"
+          match namespace="^noctalia-(notification-[^\"]+||panel|attached-panel|osd)$"
 
           background-effect {
             xray false
@@ -124,7 +117,6 @@
           scale 1.0
 
           layout { 
-            background-color "#12140e"
             default-column-width { proportion 0.5; }
           }
         }
@@ -156,9 +148,9 @@
           open-delay-ms 150
 
           highlight {
-            active-color "#${base00}"
+            active-color "#${base01}"
             urgent-color "#${base08}"
-            padding 30
+            padding 10
             corner-radius 20
           }
 
@@ -205,11 +197,11 @@
           }
 
           shadow {
-              on
-              softness 30
-              spread 5
-              offset x=0 y=8
-              color "#000000A0"
+            on
+            softness 30
+            spread 5
+            offset x=0 y=8
+            color "#000000A0"
           }
 
           focus-ring { 
@@ -225,8 +217,8 @@
           }
 
           struts {
-            bottom 3
-            top 3
+            bottom 6
+            top 6
             left 40
             right 40
           }
@@ -350,7 +342,7 @@
 
         window-rule {
           open-focused true
-          geometry-corner-radius 26
+          geometry-corner-radius 20
           clip-to-geometry true
           draw-border-with-background false
           tiled-state true
@@ -371,7 +363,7 @@
           match app-id="zen-twilight"
 
           popups {
-            geometry-corner-radius 26
+            geometry-corner-radius 20
           }
         }
 
@@ -419,7 +411,6 @@
 
         window-rule { 
           match app-id="com.ayugram.desktop"
-          default-column-width { fixed 760; }
           open-focused false
           open-on-workspace "2"
         }
@@ -478,14 +469,16 @@
           match app-id="io.github.seadve.Mousai"
         }
 
+        debug {
+          honor-xdg-activation-with-invalid-serial
+        }
+
         binds {
           Mod {
             release { toggle-overview; }
           }
 
           Mod+Shift+Slash { show-hotkey-overlay; }
-
-          Mod+O { spawn-sh "niri msg action toggle-windowed-fullscreen && niri msg action maximize-window-to-edges && noctalia msg bar-toggle"; }
 
           Mod+Return { spawn-sh "rio -e tmux attach -t main"; }
 
@@ -496,13 +489,17 @@
           XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
           XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
-          Mod+Minus { spawn-sh "noctalia msg brightness-down"; }
-          Mod+Equal { spawn-sh "noctalia msg brightness-up"; }
+          Mod+TouchpadScrollDown allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.03+"; }
+          Mod+TouchpadScrollUp  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.03-"; }
+
+          Mod+Minus allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+          Mod+Equal allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
 
           Mod+P { spawn-sh "hyprpicker -an"; }
 
           Mod+W { close-window; }
           Mod+S { toggle-window-floating; }
+          Mod+Shift+S { switch-focus-between-floating-and-tiling; }
           Mod+A { center-visible-columns; }
 
           Mod+Left  { focus-column-left; }
@@ -541,31 +538,29 @@
           Mod+Shift+1 { move-column-to-workspace 1; }
           Mod+Shift+2 { move-column-to-workspace 2; }
           Mod+Shift+3 { move-column-to-workspace 3; }
-          Mod+Shift+4 { move-column-to-workspace 4; }
-          Mod+Shift+z { move-column-to-workspace 5; }
-          Mod+Shift+x { move-column-to-workspace 6; }
-          Mod+Shift+c { move-column-to-workspace 7; }
-          Mod+Shift+v { move-column-to-workspace 8; }
-          Mod+Shift+f { move-column-to-workspace 9; }
-          Mod+Shift+g { move-column-to-workspace 10; }
 
           Mod+R { switch-preset-column-width; }
           Mod+Shift+R { switch-preset-window-height; }
           Mod+Ctrl+R { reset-window-height; }
           Mod+M { maximize-column; }
+          Mod+Shift+M { expand-column-to-available-width; }
           Mod+F { fullscreen-window; }
+          Mod+Shift+F { toggle-windowed-fullscreen; }
 
           Print { screenshot-screen; }
-          Mod+Print { screenshot; }
+          Mod+Print  { screenshot; }
           Ctrl+Print { screenshot-window; }
           Mod+Ctrl+Print { spawn-sh "noctalia msg screenshot-annotate"; }
 
-          Mod+Shift+S { spawn-sh "scrcpy --max-fps=120 --print-fps -KMSw"; }
+          Mod+Ctrl+Shift+S { spawn-sh "scrcpy --max-fps=120 --print-fps -KMSw"; }
 
           Mod+Ctrl+P {
             spawn-sh "wl-freeze -c 'niri msg --json focused-window | jq \".pid\"'"
           }
 
+          Mod+Ctrl+MouseLeft {
+            spawn-sh "noctalia msg annotate";
+          }
 
           F12 { spawn-sh "noctalia msg session lock"; }
           Mod+Shift+Backslash { spawn-sh "noctalia msg panel-toggle session"; }

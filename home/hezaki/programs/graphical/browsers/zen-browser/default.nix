@@ -26,23 +26,19 @@ with config.lib.stylix.colors;
         presets.betterfox.enable = true;
 
         keyboardShortcuts = [
-          # zen-keyboard-shortcuts.json
+          # profile/customKeys.json
           {
             id = "key_quitApplication";
             disabled = true;
           }
 
           {
-            id = "zen-new-empty-split-view";
-            keycode = "VK_RETURN";
-            modifiers = {
-              shift = true;
-              control = true;
-            };
+            id = "zen-glance-expand";
+            disabled = true;
           }
 
           {
-            id = "zen-compact-mode-show-sidebar";
+            id = "zen-compact-mode-sidebar";
             key = "s";
             modifiers.control = true;
           }
@@ -55,60 +51,6 @@ with config.lib.stylix.colors;
               alt = true;
             };
           }
-
-          {
-            id = "key_selectTab1";
-            key = "1";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab2";
-            key = "2";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab3";
-            key = "3";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab4";
-            key = "4";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab5";
-            key = "z";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab6";
-            key = "x";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab7";
-            key = "c";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectTab8";
-            key = "v";
-            modifiers.alt = true;
-          }
-
-          {
-            id = "key_selectLastTab";
-            key = "f";
-            modifiers.alt = true;
-          }
         ];
 
         sine = {
@@ -117,7 +59,7 @@ with config.lib.stylix.colors;
           mods = [
             "f7c71d9a-bce2-420f-ae44-a64bd92975ab" # Better Unloaded Tabs
             "642854b5-88b4-4c40-b256-e035532109df" # Zen transparent
-            "e122b5d9-d385-4bf8-9971-e137809097d0" # No Top Sites
+            "Zenslop"
           ];
         };
 
@@ -125,16 +67,14 @@ with config.lib.stylix.colors;
           force = true;
 
           packages = with pkgs.firefox-addons; [
-            ublock-origin
-            sponsorblock
-            vimium-ff
-            vimium-new-tab-page
             clearurls
             privacy-badger17
+            return-youtube-dislikes
+            sponsorblock
+            # tridactyl-vim
+            ublock-origin
             ultrawideo
             w2g
-            firenvim
-            return-youtube-dislikes
           ];
 
           settings = {
@@ -178,23 +118,30 @@ with config.lib.stylix.colors;
         };
 
         settings = {
-          "browser.startup.homepage" = "https://vimium.github.io/new-tab/";
           "browser.ctrlTab.sortByRecentlyUsed" = true;
+          "browser.startup.page" = 1;
+          "browser.startup.homepage" = "https://search.brave.com";
           "browser.display.use_system_colors" = true;
+          "browser.tabs.unloadOnLowMemory" = true;
           "layout.css.devPixelsPerPx" = 1.05;
           "dom.webgpu.enabled" = true;
           "nglayout.initialpaint.delay" = 2;
           "nglayout.initialpaint.delay_in_oopif" = 2;
 
+          # https://gist.github.com/omniscientpolymath/ae1a5579b3584ae3f5d865c0f760a2ae
+          "widget.gtk.rounded-bottom-corners.enabled" = false;
+          "browser.cache.disk.enable" = true;
+
           # zen
           "zen.view.compact.hide-tabbar" = true;
           "zen.view.compact.hide-toolbar" = true;
-          "zen.urlbar.open-on-startup" = true;
           "zen.urlbar.behavior" = "float";
+          "zen.urlbar.open-on-startup" = false;
           "zen.window-sync.enabled" = false;
           "zen.glance.enabled" = false;
           "zen.theme.gradient.show-custom-colors" = "#${base00}";
-          "zen.theme.border-radius" = 26;
+          "zen.theme.border-radius" = 20;
+          "zen.urlbar.replace-newtab" = false;
 
           # disable geo & notify
           "permissions.default.geo" = 0;
@@ -239,8 +186,6 @@ with config.lib.stylix.colors;
     };
 
     policies = {
-      Homepage.Startpage = "https://vimium.github.io/new-tab/";
-
       AppAutoUpdate = false;
       AutofillAddressEnabled = false;
       AutofillCreditCardEnabled = false;
@@ -316,6 +261,7 @@ with config.lib.stylix.colors;
           "Twitter"
           "Wikipedia"
           "Wikipedia (en)"
+          "Google"
         ];
       };
     };

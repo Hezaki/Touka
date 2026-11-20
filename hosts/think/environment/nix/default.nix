@@ -2,6 +2,7 @@
 
 {
   imports = with inputs; [ determinate.nixosModules.default ];
+  nixpkgs.config.allowUnfree = true;
 
   nix = {
     optimise.automatic = true;

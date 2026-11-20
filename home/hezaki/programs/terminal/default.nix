@@ -10,7 +10,6 @@
     ./git
     ./jujutsu
     ./lsd
-    ./ollama
     ./opencode
     ./pandoc
     ./ripgrep

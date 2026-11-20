@@ -34,13 +34,6 @@
         };
       };
 
-      perSystem = { system, ... }: {
-        _module.args.pkgs = import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-        };
-      };
-
       systems = [ "x86_64-linux" ];
     };
 
@@ -56,12 +49,17 @@
     nixcord.url = "github:4evy/nixcord";
     vimium-options.url = "github:uimataso/vimium-nixos";
     niri.url = "github:epireyn/niri-flake";
-    niri-keybind.url = "github:JustinSpedding/niri/up-down-keybinds";
     proxy-suite.url = "github:FUFSoB/proxy-suite-flake";
     bluevein.url = "github:meowrch/BlueVein";
     nixos-millennium.url = "github:re1n0/nixos-millennium/release";
     millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    aurelia.url = "github:Drackrath/Aurelia";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    nix-output-monitor = {
+      url = "github:maralorn/nix-output-monitor/pull/321/head";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";

@@ -16,14 +16,14 @@
 
     base16Scheme = {
       # main colors
-      base00 = "#141312";
-      base01 = "#1E1D1C";
-      base02 = "#242321";
-      base03 = "#32302f";
-      base04 = "#fdf8f6";
-      base05 = "#dad8d2";
-      base06 = "#fdf8f6";
-      base07 = "#fcefdd";
+      base00 = "#131314";
+      base01 = "#201f20";
+      base02 = "#2e3035";
+      base03 = "#3f4146";
+      base04 = "#e5e2e2";
+      base05 = "#c6c6cb";
+      base06 = "#e5e2e2";
+      base07 = "#868688";
 
       # syntax colors
       base08 = "#ffb3ab";
@@ -39,9 +39,9 @@
     cursor = {
       name = "GoogleDot-Custom";
       package = inputs.nix-cursors.packages.${pkgs.stdenv.hostPlatform.system}.google-cursor.override {
-        background_color = "#${config.lib.stylix.colors.base00}";
-        outline_color = "#${config.lib.stylix.colors.base06}";
-        accent_color = "#${config.lib.stylix.colors.base00}";
+        background_color = "#${config.lib.stylix.colors.base05}";
+        outline_color = "#${config.lib.stylix.colors.base05}";
+        accent_color = "#${config.lib.stylix.colors.base05}";
       };
       size = 17;
     };
@@ -70,21 +70,69 @@
       tmux.enable = false;
       swaync.enable = false;
       neovim.enable = false;
-      firefox.profileNames = [ "hqzk" ];
+      neovide.enable = false;
+
+      gtk.extraCss = # css
+        ''
+          button,
+          entry,
+          spinbutton,
+          dropdown {
+            border-radius: 20px;
+          }
+
+          popover,
+          popover contents,
+          menu,
+          frame > border {
+            border-radius: 20px;
+          }
+
+          tooltip {
+            border-radius: 12px;
+          }
+
+          check,
+          radio,
+          notebook tab {
+            border-radius: 8px;
+          }
+
+          scrollbar slider,
+          switch,
+          progressbar trough,
+          progressbar progress {
+            border-radius: 999px;
+          }
+        '';
 
       qt = {
         enable = true;
         platform = "qtct";
+        standardDialogs = "xdgdesktopportal";
       };
 
-      zen-browser.enable = false;
+      zen-browser.profileNames = [
+        "hqzk"
+        # "russl"
+      ];
     };
   };
 
-  gtk = {
-    enable = true;
-    gtk4.enable = true;
-  };
+  gtk =
+    let
+      opts = {
+        gtk-button-images = 0;
+        gtk-decoration-layout = "";
+        gtk-enable-primary-paste = false;
+        gtk-menu-images = 0;
+      };
+    in
+    {
+      enable = true;
+      gtk4.extraConfig = opts;
+      gtk3.extraConfig = opts;
+    };
 
   qt.enable = true;
 }

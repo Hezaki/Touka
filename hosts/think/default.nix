@@ -68,20 +68,24 @@
     tmp.cleanOnBoot = true;
   };
 
+  services.logind.settings.Login = {
+    HandleLidSwitchDocked = "ignore";
+  };
+
   stylix = {
     enable = true;
     image = ../../home/hezaki/themes/images/wp.png;
     polarity = "dark";
 
     base16Scheme = {
-      base00 = "#141312";
-      base01 = "#1E1D1C";
-      base02 = "#242321";
-      base03 = "#32302f";
-      base04 = "#fdf8f6";
-      base05 = "#dad8d2";
-      base06 = "#fdf8f6";
-      base07 = "#fcefdd";
+      base00 = "#131314";
+      base01 = "#201f20";
+      base02 = "#2e3035";
+      base03 = "#3f4146";
+      base04 = "#e5e2e2";
+      base05 = "#c6c6cb";
+      base06 = "#e5e2e2";
+      base07 = "#868688";
 
       base08 = "#ffb3ab";
       base09 = "#f5bc74";

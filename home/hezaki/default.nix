@@ -33,7 +33,6 @@
         gdb
         gnome-control-center
         gnome-decoder
-        gnome-secrets
         gomi
         jq
         kdePackages.kdenlive

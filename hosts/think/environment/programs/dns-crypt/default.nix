@@ -45,6 +45,7 @@ in
         ipv4_servers = true;
         dnscrypt_servers = true;
         doh_servers = true;
+        block_ipv6 = false;
       };
     };
 

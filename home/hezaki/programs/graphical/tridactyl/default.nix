@@ -1,49 +1,68 @@
 { config, ... }:
-with config.lib.stylix.colors;
 let
   font = config.stylix.fonts.monospace.name;
 in
+with config.lib.stylix.colors;
 {
   xdg.configFile = {
-    "tridactyl/tridactylrc".text = # bash
-      ''
-        set smoothscroll true
-        set scrollduration 135
-        set keyboardlayoutforce true
-        set hintstyles.bg none
-      '';
+    "tridactyl/tridactylrc" = {
+      force = true;
+      text = # vim
+        ''
+          set smoothscroll true
+          guiset hoverlink none
+          set keyboardlayoutforce true
+          set hintstyles.bg none
+          set hintstyles.outline none
+          set hinthideobscured true
+          set profiledir /home/hezaki/.config/zen/hqzk/
+          set tabsort mru
 
-    "tridactyl/themes/main.css".text = # css
-      ''
-        :root {
-          --tridactyl-font-family: "${font}";
-          --tridactyl-font-size: 25px; 
-          --tridactyl-small-font-size: 12px;
+          bind <space>ff fillcmdline open
+          bind <space>b fillcmdline taball
+          bind b fillcmdline bmarks -t
+        '';
+    };
 
-          --tridactyl-fg: #${base04};
-          --tridactyl-bg: #${base00};
-          --tridactyl-cmdl-fg: #${base04};
-          --tridactyl-cmdl-bg: #${base00};
-          --tridactyl-url-fg: #${base05};
-          --tridactyl-status-border: 1.5px solid #${base01};
-          --tridactyl-status-border-radius: 16px;
-        }
+    "tridactyl/themes/main.css" = {
+      force = true;
+      text = # css
+        ''
+          :root {
+            --tridactyl-font-family: "${font}";
+            --tridactyl-font-size: 25px; 
+            --tridactyl-small-font-size: 12px;
 
-        .TridactylStatusIndicator {
-          margin: 4px !important;
-        }
+            --tridactyl-fg: #${base04};
+            --tridactyl-bg: #${base00};
+            --tridactyl-hint-active-fg: #${base05};
+            --tridactyl-hint-active-bg: #${base00};
+            --tridactyl-cmdl-fg: #${base04};
+            --tridactyl-cmdl-bg: #${base00};
+            --tridactyl-url-fg: #${base05};
+            --tridactyl-status-border: 1.5px solid #${base01};
+            --tridactyl-status-border-radius: 16px;
+          }
 
-        :root .sectionHeader {
-          background: var(--tridactyl-cmplt-bg) !important;
-          background-image: none !important;
-        }
+          .TridactylStatusIndicator {
+            position: fixed !important;
+            left: 10px !important;
+            right: auto !important;
+            bottom: 10px !important;
+          }
 
-        span.TridactylHint {
-          background: #${base02} !important;
-          color: #${base04} !important;
-          border: 1px solid #${base03} !important;
-          border-radius: 16px !important;
-        }
-      '';
+          :root .sectionHeader {
+            background: var(--tridactyl-cmplt-bg) !important;
+            background-image: none !important;
+          }
+
+          span.TridactylHint {
+            background: #${base02} !important;
+            color: #${base04} !important;
+            border: 1px solid #${base03} !important;
+            border-radius: 16px !important;
+          }
+        '';
+    };
   };
 }

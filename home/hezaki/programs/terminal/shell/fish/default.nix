@@ -3,6 +3,9 @@
 {
   programs.fish = {
     enable = true;
+    loginShellInit = ''
+      [ "$(tty)" = "/dev/tty1" ] && exec niri-session -l
+    '';
 
     plugins =
       let
@@ -20,12 +23,7 @@
         }
 
         {
-          name = "sponge";
-          src = p.sponge.src;
-        }
-
-        {
-          name = "conf.d/autopair";
+          name = "autopair";
           src = p.autopair.src;
         }
       ];
@@ -56,7 +54,7 @@
       "neofetch" = "fastfetch -c neofetch";
       "pizdafetch" = "fastfetch -c examples/13";
       "rm" = "gomi";
-      "reboot-windows" = ''sudo bootctl set-oneshot "Windows Boot Manager" && systemctl reboot'';
+      "viobs" = "vi +'Obsidian quick_switch'";
     };
 
     interactiveShellInit = ''

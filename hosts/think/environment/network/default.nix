@@ -17,24 +17,24 @@
       "::1"
     ];
 
-    firewall = {
-      trustedInterfaces = [ "tailscale0" ];
-      allowedTCPPorts = [ 8000 ];
-
-      allowedTCPPortRanges = [
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
-
-      allowedUDPPortRanges = [
-        {
-          from = 52000;
-          to = 52100;
-        }
-      ];
-    };
+    # firewall = {
+    #   trustedInterfaces = [ "tailscale0" ];
+    #   allowedTCPPorts = [ 8000 ];
+    #
+    #   allowedTCPPortRanges = [
+    #     {
+    #       from = 1714;
+    #       to = 1764;
+    #     }
+    #   ];
+    #
+    #   allowedUDPPortRanges = [
+    #     {
+    #       from = 52000;
+    #       to = 52100;
+    #     }
+    #   ];
+    # };
   };
 
   systemd.network = {
