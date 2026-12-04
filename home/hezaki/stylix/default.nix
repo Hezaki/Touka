@@ -10,7 +10,7 @@
 
   stylix = {
     enable = true;
-    image = ./images/wp.png;
+    image = ./wp.png;
     polarity = "dark";
     enableReleaseChecks = false;
 

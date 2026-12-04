@@ -8,6 +8,5 @@
     ./users
     ./home-manager
     ./network
-    ./variables
   ];
 }

@@ -421,7 +421,6 @@
             open_near_click_control_center = true
             session_placement = "floating"
             session_position = "center"
-            transparency_mode = "glass"
 
             [shell.screen_corners]
             enabled = true

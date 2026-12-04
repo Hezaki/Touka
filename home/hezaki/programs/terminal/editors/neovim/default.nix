@@ -116,7 +116,7 @@
         m("n", "<leader>b", function()
           Snacks.picker.buffers()
         end, { desc = "Buffers" })
-        m("n", "<leader>fb", ":Yazi cwd<CR>", { silent = true, noremap = true })
+        m("n", "<leader>fb", ":Yazi toggle<CR>", { silent = true, noremap = true })
         m("n", "<leader>gb", "%", { silent = true, noremap = true })
         m("n", "<leader>r", ":%s/\\<<C-r><C-w>\\>//g<Left><Left>")
         m("n", "<PageDown>", "<S-}>zz")
@@ -225,22 +225,22 @@
             { "nvim-tree/nvim-web-devicons" },
 
             {
-              'saghen/blink.cmp',
-              dependencies = { 'saghen/blink.lib', },
+              "saghen/blink.cmp",
+              dependencies = { "saghen/blink.lib" },
               opts = {
                 keymap = {
-                  preset = 'enter',
-                  ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
-                  ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
-                  ['<C-Space>'] = { 'show', 'show_documentation', 'hide_documentation' },
-                  ['<C-e>'] = { 'hide', 'fallback' },
-                  ['<CR>'] = { 'accept', 'fallback' },
-                  ['<Tab>'] = { 'snippet_forward', 'fallback' },
-                  ['<S-Tab>'] = { 'snippet_backward', 'fallback' },
+                  preset = "enter",
+                  ["<C-b>"] = { "scroll_documentation_up", "fallback" },
+                  ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+                  ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+                  ["<C-e>"] = { "hide", "fallback" },
+                  ["<CR>"] = { "accept", "fallback" },
+                  ["<Tab>"] = { "snippet_forward", "fallback" },
+                  ["<S-Tab>"] = { "snippet_backward", "fallback" },
                 },
 
                 completion = {
-                  keyword = { range = 'full' },
+                  keyword = { range = "full" },
                   documentation = { auto_show = true, auto_show_delay_ms = 500 },
                   menu = {
                     draw = {
@@ -253,10 +253,10 @@
                 },
 
                 sources = {
-                  default = { 'lsp', 'path', 'snippets', 'buffer' },
+                  default = { "lsp", "path", "snippets", "buffer" },
                 },
 
-                snippets = { preset = 'luasnip' },
+                snippets = { preset = "luasnip" },
               },
             },
 
@@ -268,13 +268,13 @@
                 preset = "classic",
 
                 hi = {
-                  error = "DiagnosticError",     -- Highlight for error diagnostics
-                  warn = "DiagnosticWarn",       -- Highlight for warning diagnostics
-                  info = "DiagnosticInfo",       -- Highlight for info diagnostics
-                  hint = "DiagnosticHint",       -- Highlight for hint diagnostics
-                  arrow = "NonText",             -- Highlight for the arrow pointing to diagnostic
-                  background = "CursorLine",     -- Background highlight for diagnostics
-                  mixing_color = "Normal",       -- Color to blend background with (or "None")
+                  error = "DiagnosticError", -- Highlight for error diagnostics
+                  warn = "DiagnosticWarn", -- Highlight for warning diagnostics
+                  info = "DiagnosticInfo", -- Highlight for info diagnostics
+                  hint = "DiagnosticHint", -- Highlight for hint diagnostics
+                  arrow = "NonText", -- Highlight for the arrow pointing to diagnostic
+                  background = "CursorLine", -- Background highlight for diagnostics
+                  mixing_color = "Normal", -- Color to blend background with (or "None")
                 },
               },
             },
@@ -298,6 +298,14 @@
             },
 
             {
+              "3rd/image.nvim",
+              build = false,
+              opts = {
+                processor = "magick_cli",
+              },
+            },
+
+            {
               "OXY2DEV/markview.nvim",
               lazy = false,
             },
@@ -309,7 +317,7 @@
                 legacy_commands = false,
 
                 ui = {
-                    enable = false,
+                  enable = false,
                 },
 
                 workspaces = {
@@ -622,7 +630,7 @@
 
                         home_manager = {
                           expr = string.format(
-                            '(builtins.getFlake ("git+file://%s")).homeConfigurations.hezaki.options',
+                            '(builtins.getFlake "git+file://%s").nixosConfigurations.think.options.home-manager.users.type.getSubOptions []',
                             flake_path
                           ),
                         },
@@ -639,9 +647,8 @@
                       if
                         path ~= vim.fn.stdpath("config")
                         and (
-                          vim.loop.fs_stat(path .. "/.luarc.json") or vim.loop.fs_stat(
-                            path .. "/.luarc.jsonc"
-                          )
+                          vim.loop.fs_stat(path .. "/.luarc.json")
+                          or vim.loop.fs_stat(path .. "/.luarc.jsonc")
                         )
                       then
                         return

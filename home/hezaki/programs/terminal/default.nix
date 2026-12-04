@@ -2,7 +2,6 @@
   imports = [
     ./bat
     ./btop
-    ./distrobox
     ./editors
     ./fastfetch
     ./fd
@@ -10,7 +9,6 @@
     ./git
     ./jujutsu
     ./lsd
-    ./opencode
     ./pandoc
     ./ripgrep
     ./shell

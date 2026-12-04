@@ -53,19 +53,16 @@
     kernelPackages = pkgs.linuxPackages_xanmod_latest;
 
     kernelParams = [
+      "quiet"
+      "amdgpu.seamless=1"
       "page_alloc.shuffle=1"
       "boot.shell_on_fail"
-      "threadirqs"
-      "split_lock_detect=off"
-      "pci=pcie_bus_perf"
-      "pcie_aspm=off"
-      "amdgpu.aspm=0"
-      "pcie_port_pm=off"
       "psmouse.synaptics_intertouch=0"
     ];
 
     kernelModules = [ "amdgpu" ];
     tmp.cleanOnBoot = true;
+    consoleLogLevel = 0;
   };
 
   services.logind.settings.Login = {
@@ -97,7 +94,10 @@
       base0F = "#ffb2cc";
     };
 
-    targets.plymouth.enable = false;
+    targets = {
+      console.colors.enable = false;
+      plymouth.enable = false;
+    };
   };
 
   services = {

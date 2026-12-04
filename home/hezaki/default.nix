@@ -3,7 +3,7 @@
 {
   imports = [
     ./programs
-    ./themes
+    ./stylix
   ];
 
   home = {
@@ -21,40 +21,57 @@
         authenticator
         bleachbit
         bluetui
+        bun
         chafa
         cpu-x
         dtrx
         dua
         duf
         element-desktop
+        emmet-language-server
         evtest
         foliate
+        gcc
         gcr
         gdb
+        glibc
         gnome-control-center
         gnome-decoder
+        gnumake
         gomi
+        gopls
         jq
         kdePackages.kdenlive
         krita
         libnotify
         libreoffice
         losslesscut-bin
+        lua
+        lua-language-server
+        luajitPackages.jsregexp
+        luajitPackages.jsregexp
+        luarocks
         lunar-client
         lutgen
         microfetch
         mousai
         nautilus
         nix-init
+        nixd
+        nixfmt
+        nodejs
         obsidian
         onefetch
         piper
+        pkg-config
         polkit_gnome
         ppsspp-sdl-wayland
+        prettierd
         pywalfox-native
         ripdrag
         scrcpy
         sops
+        stylua
         swaybg
         swayimg
         teamspeak3
@@ -63,6 +80,7 @@
         unzip
         varia
         via
+        vscode-langservers-extracted
         wiremix
         xdg-utils
         xenia-canary

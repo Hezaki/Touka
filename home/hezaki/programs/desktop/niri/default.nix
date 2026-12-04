@@ -118,6 +118,13 @@
 
           layout { 
             default-column-width { proportion 0.5; }
+
+            struts {
+              bottom 4
+              top 4
+              left 40
+              right 40
+            }
           }
         }
 
@@ -127,6 +134,13 @@
 
           layout {
             default-column-width { proportion 0.8; }
+
+            struts {
+              bottom 6
+              top 6
+              left 40
+              right 40
+            }
           }
         }
 
@@ -214,13 +228,6 @@
             active-color "#${base01}"
             inactive-color "#${base01}"
             urgent-color "#${base08}"
-          }
-
-          struts {
-            bottom 6
-            top 6
-            left 40
-            right 40
           }
         }
 
@@ -351,6 +358,16 @@
             xray false
             blur false
           }
+        }
+
+        window-rule {
+          match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+          block-out-from "screencast" kind="fill"
+        }
+
+        window-rule {
+          match app-id="^notifications$"
+          block-out-from "screencast" kind="hide"
         }
 
         window-rule {

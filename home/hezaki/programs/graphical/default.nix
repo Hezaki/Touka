@@ -10,7 +10,6 @@
     ./millennium
     ./mpv
     ./obs-studio
-    ./obsidian
     ./prismlauncher
     ./rio
     ./telegram

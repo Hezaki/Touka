@@ -3,6 +3,5 @@
     ./desktop
     ./graphical
     ./terminal
-    ./devlop
   ];
 }

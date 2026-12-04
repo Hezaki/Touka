@@ -120,7 +120,8 @@ with config.lib.stylix.colors;
         settings = {
           "browser.ctrlTab.sortByRecentlyUsed" = true;
           "browser.startup.page" = 1;
-          "browser.startup.homepage" = "https://search.brave.com";
+          "browser.startup.homepage" =
+            "moz-extension://8c05e6e7-1d14-448f-8a32-9950c748bfa0/static/newtab.html";
           "browser.display.use_system_colors" = true;
           "browser.tabs.unloadOnLowMemory" = true;
           "layout.css.devPixelsPerPx" = 1.05;

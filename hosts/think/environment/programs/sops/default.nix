@@ -16,6 +16,7 @@ in
       "passuser" = { };
       "tgwsp-secret" = { };
       "vepen" = { };
+      "email" = { };
     };
   };
 
