@@ -15,6 +15,7 @@
     ./gpu-screen-recorder
     ./kanata
     ./nh
+    ./nirinit
     ./nix-ld
     ./polkit
     ./proxy-suite

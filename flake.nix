@@ -56,6 +56,11 @@
     aurelia.url = "github:Drackrath/Aurelia";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    nirinit = {
+      url = "github:amaanq/nirinit";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-output-monitor = {
       url = "github:maralorn/nix-output-monitor/pull/321/head";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -33,10 +33,6 @@
         spawn-at-startup "xwayland-satellite"
         spawn-at-startup "wl-paste" "--watch" "cliphist" "store";
         spawn-at-startup "udiskie"
-        spawn-at-startup "zen-twilight"
-        spawn-at-startup "AyuGram"
-        // spawn-at-startup "equibop"
-        spawn-at-startup "steam -silent"
         spawn-sh-at-startup "Throne -tray"
         spawn-sh-at-startup "tmux new-session -d -s main $SHELL"
 
@@ -136,8 +132,8 @@
             default-column-width { proportion 0.8; }
 
             struts {
-              bottom 6
-              top 6
+              bottom 7
+              top 7
               left 40
               right 40
             }
@@ -361,6 +357,12 @@
         }
 
         window-rule {
+          match app-id=r#"Little Zen"#
+          default-column-width { proportion 0.4; }
+          open-on-workspace "0"
+        }
+
+        window-rule {
           match app-id=r#"^org\.keepassxc\.KeePassXC$"#
           block-out-from "screencast" kind="fill"
         }
@@ -399,6 +401,11 @@
           open-on-workspace "1"
           default-column-width { proportion 0.8; }
           open-focused false
+        }
+
+        window-rule {
+          match app-id="zen-twilight" title=r#"Little Zen"#
+          open-floating true
         }
 
         window-rule { 
