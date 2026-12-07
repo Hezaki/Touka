@@ -38,13 +38,13 @@
     };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     chaotic.url = "https://flakehub.com/f/chaotic-cx/nyx/*.tar.gz";
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     ts3.url = "github:Jokler/ts3client-noweb-nix";
     nixcord.url = "github:4evy/nixcord";
     vimium-options.url = "github:uimataso/vimium-nixos";
@@ -61,13 +61,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-output-monitor = {
-      url = "github:maralorn/nix-output-monitor/pull/321/head";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -101,7 +96,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

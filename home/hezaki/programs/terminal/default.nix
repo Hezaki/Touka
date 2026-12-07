@@ -3,7 +3,6 @@
     ./bat
     ./btop
     ./editors
-    ./fastfetch
     ./fd
     ./fzf
     ./git
@@ -14,7 +13,12 @@
     ./shell
     ./tmux
     ./yazi
-    ./yt-dlp
-    ./zoxide
   ];
+
+  programs = {
+    broot.enable = true;
+    yt-dlp.enable = true;
+    zoxide.enable = true;
+    fastfetch.enable = true;
+  };
 }

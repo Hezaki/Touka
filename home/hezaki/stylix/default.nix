@@ -16,13 +16,13 @@
 
     base16Scheme = {
       # main colors
-      base00 = "#131314";
-      base01 = "#201f20";
-      base02 = "#2e3035";
-      base03 = "#3f4146";
-      base04 = "#e5e2e2";
-      base05 = "#c6c6cb";
-      base06 = "#e5e2e2";
+      base00 = "#131313";
+      base01 = "#1F1F1F";
+      base02 = "#2a2a2a";
+      base03 = "#393939";
+      base04 = "#e2e2e2";
+      base05 = "#c6c6c6";
+      base06 = "#e2e2e2";
       base07 = "#868688";
 
       # syntax colors

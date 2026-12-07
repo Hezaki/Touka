@@ -2,9 +2,9 @@
 {
   programs.bat = {
     enable = true;
-    config = {
-      style = "changes";
-    };
-    extraPackages = with pkgs.bat-extras; [ prettybat ];
+    extraPackages = with pkgs.bat-extras; [
+      prettybat
+      batman
+    ];
   };
 }

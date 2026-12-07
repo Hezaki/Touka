@@ -1,8 +1,8 @@
 { lib, ... }:
 
 {
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = lib.mkForce "scx_lavd";
+    config.default_sched = lib.mkForce "scx_lavd";
   };
 }

@@ -37,7 +37,6 @@
     };
 
     initrd = {
-      systemd.enable = true;
       compressor = "zstd";
       compressorArgs = [ "-9" ];
       availableKernelModules = [
@@ -47,7 +46,6 @@
         "rtsx_pci_sdmmc"
         "ehci_pci"
       ];
-      verbose = false;
     };
 
     kernelPackages = pkgs.linuxPackages_xanmod_latest;
@@ -71,7 +69,7 @@
 
   stylix = {
     enable = true;
-    image = ../../home/hezaki/themes/images/wp.png;
+    image = ../../home/hezaki/stylix/wp.png;
     polarity = "dark";
 
     base16Scheme = {

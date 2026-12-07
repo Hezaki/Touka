@@ -6,7 +6,6 @@
 
 {
   imports = with inputs; [ chaotic.vendored.jovian.nixosModules.default ];
-  nixpkgs.overlays = [ inputs.millennium.overlays.default ];
 
   programs = {
     gamescope.enable = true;
@@ -15,7 +14,7 @@
       enable = true;
       protontricks.enable = true;
 
-      package = pkgs.millennium-steam.override {
+      package = pkgs.steamWithMillennium.override {
         extraEnv = {
           OBS_VKCAPTURE = true;
           RADV_TEX_ANISO = 16;

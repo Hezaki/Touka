@@ -100,7 +100,8 @@
         }
 
         layer-rule {
-          match namespace="^noctalia-(notification-[^\"]+||panel|attached-panel|osd)$"
+          match namespace="^noctalia-(notification-[^\"]+||osd)$"
+          // match namespace="^noctalia-(notification-[^\"]+||panel|attached-panel|osd)$"
 
           background-effect {
             xray false
@@ -358,8 +359,9 @@
 
         window-rule {
           match app-id=r#"Little Zen"#
-          default-column-width { proportion 0.4; }
           open-on-workspace "0"
+          default-column-width { fixed 1237; }
+          default-window-height { fixed 338; }
         }
 
         window-rule {
@@ -390,10 +392,6 @@
           match app-id="mpv"
           variable-refresh-rate true
           open-maximized true
-        }
-
-        window-rule { 
-          match app-id="obsidian"
         }
 
         window-rule { 

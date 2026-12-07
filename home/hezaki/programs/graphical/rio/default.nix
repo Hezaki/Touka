@@ -9,6 +9,7 @@
       editor.program = "vi";
       effects.trail-cursor = false;
       padding = 0;
+      navigation.mode = "Plain";
 
       fonts = {
         size = 26;

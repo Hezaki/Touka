@@ -23,6 +23,7 @@
         bluetui
         bun
         chafa
+        chafa
         cpu-x
         dtrx
         dua
@@ -32,7 +33,6 @@
         evtest
         foliate
         gcc
-        gcr
         gdb
         glibc
         gnome-control-center
@@ -60,7 +60,6 @@
         nixd
         nixfmt
         nodejs
-        obsidian
         onefetch
         piper
         pkg-config

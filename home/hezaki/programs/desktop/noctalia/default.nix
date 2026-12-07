@@ -46,6 +46,7 @@
             click_through = true
 
             [bar.default.monitor.eDP-1]
+            end = [ "tray", "media", "keyboard_layout", "group:g1", "notifications" ]
             margin_ends = 130
             padding = 10
 
@@ -56,7 +57,7 @@
             enabled = true
             fill = "surface_container"
             id = "g1"
-            members = [ "brightness", "output_volume", "input_volume", "bluetooth", "network" ]
+            members = [ "brightness", "output_volume", "input_volume", "bluetooth", "network", "battery" ]
             opacity = 1.0
             padding = 6.0
 
@@ -360,7 +361,7 @@
         browser_position = "center"
 
         [plugins]
-        enabled = []
+        enabled = [ "crian/ampere" ]
 
         [shell]
         avatar_path = "/home/hezaki/Downloads/Pictures/icon.jpg"
@@ -482,8 +483,9 @@
         builtin = "Noctalia"
         community_palette = "Oxocarbon"
         custom_palette = "_live_preview"
+        mode = "dark"
         source = "wallpaper"
-        wallpaper_scheme = "m3-content"
+        wallpaper_scheme = "m3-monochrome"
 
             [theme.templates]
             community_ids = [ "steam" ]
@@ -496,13 +498,13 @@
         transition_on_startup = true
 
             [wallpaper.default]
-            path = "/home/hezaki/Downloads/wallhaven-e8xlgw.png"
+            path = "/home/hezaki/Downloads/Pictures/wallhaven-lqjmy2.png"
 
             [wallpaper.last]
-            path = "/home/hezaki/Downloads/wallhaven-e8xlgw.png"
+            path = "/home/hezaki/Downloads/Pictures/wallhaven-lqjmy2.png"
 
             [wallpaper.monitors.DP-2]
-            path = "/home/hezaki/Downloads/wallhaven-e8xlgw.png"
+            path = "/home/hezaki/Downloads/Pictures/wallhaven-lqjmy2.png"
 
         [widget.active_window]
         colorize_icons = true
@@ -521,6 +523,11 @@
         width = 35
 
         [widget.battery]
+        display_mode = "graphic"
+        hide_when_full = true
+        scale = 0.60000000000000009
+        show_glyph = false
+        show_label = false
         show_tooltip = true
 
         [widget.brightness]

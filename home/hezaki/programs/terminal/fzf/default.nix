@@ -1,9 +1,8 @@
 {
   programs.fzf = {
     enable = true;
-    enableFishIntegration = true;
 
-    historyWidgetOptions = [
+    historyWidget.options = [
       "--sort"
       "--exact"
     ];

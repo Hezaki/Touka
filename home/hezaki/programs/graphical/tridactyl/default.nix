@@ -21,6 +21,16 @@ with config.lib.stylix.colors;
           bind <space>ff fillcmdline open
           bind <space>b fillcmdline taball
           bind b fillcmdline bmarks -t
+
+          "https://github.com/tridactyl/tridactyl/blob/5e62abfa5e450462e87b20af72ad4935fbf1fd91/.tridactylrc#L114
+          bind / fillcmdline find -r
+          bind ? fillcmdline find -r --reverse
+          bind n findnext --search-from-view
+          bind <C-g> findnext --search-from-view
+          bind N findnext --search-from-view --reverse
+          bind <C-G> findnext --search-from-view --reverse
+          bind gN findselect
+          bind <Space>/ nohlsearch
         '';
     };
 

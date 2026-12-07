@@ -69,6 +69,4 @@
   };
 
   services.tailscale.enable = false;
-
-  boot.initrd.systemd.network.wait-online.enable = false;
 }
