@@ -21,4 +21,4 @@ nh home switch . -a                       # or home-manager switch --flake .#hez
 
 Why Touka? I'm just a big fan of [Touka Kirishima](https://tokyoghoul.fandom.com/wiki/Touka_Kirishima)  from TK)))
 
-Wallpaper — home/hezaki/stylix/wp.png
+[Wallpaper](./home/hezaki/stylix/wp.png)
