@@ -1,5 +1,5 @@
 <h1 align="center">Touka</h1>
-<p align="center">Я люблю большие сиськи</p>
+<p align="center">Кто такой Чубайс?</p>
 <img src="./.other/1.png" alt="gay">
 
 ## ℹ️Information
