@@ -3,13 +3,10 @@
     ./browsers
     ./discord
     ./easyeffects
-    ./games
     ./kdeconnect
     ./keepassxc
-    ./mangohud
     ./millennium
     ./mpv
-    ./obs-studio
     ./prismlauncher
     ./rio
     ./telegram

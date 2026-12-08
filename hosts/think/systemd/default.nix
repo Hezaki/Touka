@@ -3,12 +3,6 @@
   systemd.targets.network-online.wantedBy = pkgs.lib.mkForce [ ];
 
   systemd.services = {
-    tailscaled = {
-      after = [ "network-online.target" ];
-      wants = [ "network-online.target" ];
-      wantedBy = lib.mkForce [ "multi-user.target" ];
-    };
-
     disable-micmute-led = {
       wantedBy = [ "multi-user.target" ];
       after = [ "sound.target" ];

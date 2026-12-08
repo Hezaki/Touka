@@ -13,15 +13,14 @@
     steam = {
       enable = true;
       protontricks.enable = true;
+      extest.enable = true;
 
       package = pkgs.steamWithMillennium.override {
         extraEnv = {
-          OBS_VKCAPTURE = true;
-          RADV_TEX_ANISO = 16;
           PROTON_USE_NTSYNC = 1;
           PROTON_LOCAL_SHADER_CACHE = 1;
-          WINE_FULLSCREEN_FSR = 1;
-          WINE_FULLSCREEN_FSR_STRENGTH = 2;
+          # WINE_FULLSCREEN_FSR = 1;
+          # WINE_FULLSCREEN_FSR_STRENGTH = 2;
         };
       };
 

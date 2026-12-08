@@ -12,7 +12,6 @@
     ./clamav
     ./dns-crypt
     ./flatpak
-    ./gpu-screen-recorder
     ./kanata
     ./nh
     ./nirinit
@@ -74,6 +73,7 @@
     fish.enable = true;
     dconf.enable = true;
     gamemode.enable = true;
+    gpu-screen-recorder.enable = true;
 
     nix-index-database = {
       enable = true;

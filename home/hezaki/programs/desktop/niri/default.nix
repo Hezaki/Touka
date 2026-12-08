@@ -16,6 +16,7 @@
     with pkgs;
     with inputs;
     [
+      udiskie
       wl-clipboard
       wl-freeze
       hyprpicker
