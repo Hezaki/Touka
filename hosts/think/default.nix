@@ -7,102 +7,35 @@
 }:
 {
   imports = with inputs; [
-    lanzaboote.nixosModules.lanzaboote
     chaotic.nixosModules.default
-    stylix.nixosModules.stylix
-    ./systemd
     ./environment
-    ./hardware
     ./filesystem
+    ./hardware
+    ./loader
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
-
-  boot = {
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-      autoGenerateKeys.enable = true;
-
-      autoEnrollKeys = {
-        enable = true;
-        includeMicrosoftKeys = true;
-        autoReboot = true;
-      };
-    };
-
-    loader = {
-      systemd-boot.enable = lib.mkForce false;
-      efi.canTouchEfiVariables = true;
-      timeout = null;
-    };
-
-    initrd = {
-      compressor = "zstd";
-      compressorArgs = [ "-9" ];
-      availableKernelModules = [
-        "nvme"
-        "xhci_pci_renesas"
-        "usbhid"
-        "rtsx_pci_sdmmc"
-        "ehci_pci"
-      ];
-    };
-
-    kernelPackages = pkgs.linuxPackages_xanmod_latest;
-
-    kernelParams = [
-      "quiet"
-      "amdgpu.seamless=1"
-      "page_alloc.shuffle=1"
-      "boot.shell_on_fail"
-      "psmouse.synaptics_intertouch=0"
-    ];
-
-    kernelModules = [ "amdgpu" ];
-    tmp.cleanOnBoot = true;
-    consoleLogLevel = 0;
-  };
-
-  services.logind.settings.Login = {
-    HandleLidSwitchDocked = "ignore";
-  };
-
-  stylix = {
-    enable = true;
-    image = ../../home/hezaki/stylix/wp.png;
-    polarity = "dark";
-
-    base16Scheme = {
-      base00 = "#131314";
-      base01 = "#201f20";
-      base02 = "#2e3035";
-      base03 = "#3f4146";
-      base04 = "#e5e2e2";
-      base05 = "#c6c6cb";
-      base06 = "#e5e2e2";
-      base07 = "#868688";
-
-      base08 = "#ffb3ab";
-      base09 = "#f5bc74";
-      base0A = "#e2c45c";
-      base0B = "#80d6a3";
-      base0C = "#4ecde3";
-      base0D = "#adc6ff";
-      base0E = "#d1bcff";
-      base0F = "#ffb2cc";
-    };
-
-    targets = {
-      console.colors.enable = false;
-      plymouth.enable = false;
-    };
-  };
 
   services = {
     fwupd.enable = true;
     dbus.implementation = "broker";
+    logind.settings.Login = {
+      HandleLidSwitchDocked = "ignore";
+    };
+  };
+
+  systemd.services = {
+    disable-micmute-led = {
+      wantedBy = [ "multi-user.target" ];
+      after = [ "sound.target" ];
+
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${pkgs.bash}/bin/bash -c 'echo off > /sys/class/sound/ctl-led/mic/mode'";
+      };
+    };
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

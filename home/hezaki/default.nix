@@ -9,7 +9,7 @@
   home = {
     username = "hezaki";
     homeDirectory = "/home/hezaki";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
 
     packages =
       with pkgs;
