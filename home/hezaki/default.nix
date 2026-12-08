@@ -92,7 +92,7 @@
 
   programs = {
     home-manager.enable = true;
-    manguhud.enable = true;
+    mangohud.enable = true;
   };
 
   nixpkgs = {

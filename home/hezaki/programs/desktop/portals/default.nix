@@ -19,20 +19,20 @@ in
 
       extraPortals = lib.mkForce [
         pkgs.xdg-desktop-portal-termfilechooser
-        pkgs.xdg-desktop-portal-wlr
         pkgs.xdg-desktop-portal-gtk
+        pkgs.xdg-desktop-portal-gnome
       ];
 
       config = {
         common = lib.mkForce {
           "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
-          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+          "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+          "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
           "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
 
           default = [
             "termfilechooser"
-            "wlr"
+            "gnome"
             "gtk"
           ];
         };
