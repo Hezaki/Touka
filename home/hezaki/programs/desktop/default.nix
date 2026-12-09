@@ -5,5 +5,6 @@
     ./noctalia
     ./portals
     ./swayimg
+    ./udiskie
   ];
 }

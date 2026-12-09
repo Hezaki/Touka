@@ -7,6 +7,7 @@
 
 let
   terminal = "rio";
+  browser = "zen-beta";
   wrapperScript = "${config.home.homeDirectory}/.config/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh";
 in
 {
@@ -61,11 +62,11 @@ in
       enable = true;
 
       defaultApplications = {
-        "text/html" = [ "firefox.desktop" ];
-        "x-scheme-handler/http" = [ "firefox.desktop" ];
-        "x-scheme-handler/https" = [ "firefox.desktop" ];
-        "x-scheme-handler/about" = [ "firefox.desktop" ];
-        "x-scheme-handler/unknown" = [ "firefox.desktop" ];
+        "text/html" = [ "${browser}.desktop" ];
+        "x-scheme-handler/http" = [ "${browser}.desktop" ];
+        "x-scheme-handler/https" = [ "${browser}.desktop" ];
+        "x-scheme-handler/about" = [ "${browser}.desktop" ];
+        "x-scheme-handler/unknown" = [ "${browser}.desktop" ];
         "image/jpeg" = [ "swayimg.desktop" ];
         "image/png" = [ "swayimg.desktop" ];
         "image/gif" = [ "swayimg.desktop" ];

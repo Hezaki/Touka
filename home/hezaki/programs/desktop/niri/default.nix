@@ -16,7 +16,6 @@
     with pkgs;
     with inputs;
     [
-      udiskie
       wl-clipboard
       wl-freeze
       hyprpicker
@@ -33,7 +32,6 @@
       ''
         spawn-at-startup "xwayland-satellite"
         spawn-at-startup "wl-paste" "--watch" "cliphist" "store";
-        spawn-at-startup "udiskie"
         spawn-sh-at-startup "Throne -tray"
         spawn-sh-at-startup "tmux new-session -d -s main $SHELL"
 

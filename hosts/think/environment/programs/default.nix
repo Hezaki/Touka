@@ -46,6 +46,7 @@
   services = {
     fwupd.enable = true;
     flatpak.enable = true;
+    udisks2.enable = true;
 
     earlyoom = {
       enable = true;
