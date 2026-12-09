@@ -7,7 +7,7 @@
 }:
 with config.lib.stylix.colors;
 {
-  imports = [ inputs.zen-browser.homeModules.twilight ];
+  imports = [ inputs.zen-browser.homeModules.default ];
 
   programs.zen-browser = {
     enable = true;
@@ -24,6 +24,8 @@ with config.lib.stylix.colors;
         id = 0;
         isDefault = true;
         presets.betterfox.enable = true;
+        containersForce = true;
+        spacesForce = true;
 
         keyboardShortcuts = [
           # profile/customKeys.json
@@ -59,7 +61,6 @@ with config.lib.stylix.colors;
           mods = [
             "f7c71d9a-bce2-420f-ae44-a64bd92975ab" # Better Unloaded Tabs
             "642854b5-88b4-4c40-b256-e035532109df" # Zen transparent
-            "Zenslop"
           ];
         };
 
@@ -71,10 +72,12 @@ with config.lib.stylix.colors;
             privacy-badger17
             return-youtube-dislikes
             sponsorblock
-            # tridactyl-vim
+            tridactyl-vim
             ublock-origin
             ultrawideo
+            voice-over-translation
             w2g
+            zen-internet
           ];
 
           settings = {
@@ -121,7 +124,7 @@ with config.lib.stylix.colors;
           "browser.ctrlTab.sortByRecentlyUsed" = true;
           "browser.startup.page" = 1;
           "browser.startup.homepage" =
-            "moz-extension://8c05e6e7-1d14-448f-8a32-9950c748bfa0/static/newtab.html";
+            "moz-extension://01aaeaad-c952-4297-b815-8232820ece10/static/newtab.html";
           "browser.display.use_system_colors" = true;
           "browser.tabs.unloadOnLowMemory" = true;
           "layout.css.devPixelsPerPx" = 1.05;
@@ -143,6 +146,7 @@ with config.lib.stylix.colors;
           "zen.theme.gradient.show-custom-colors" = "#${base00}";
           "zen.theme.border-radius" = 20;
           "zen.urlbar.replace-newtab" = false;
+          "zen.little-window.urlbar-opens-new-window" = false;
 
           # disable geo & notify
           "permissions.default.geo" = 0;

@@ -4,9 +4,8 @@
     autostart = true;
 
     settings = {
-      Browser = {
-        Enabled = true;
-      };
+      FdoSecrets.Enabled = true;
+      Browser.Enabled = true;
 
       GUI = {
         MinimizeOnStartup = true;

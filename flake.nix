@@ -52,7 +52,6 @@
     proxy-suite.url = "github:FUFSoB/proxy-suite-flake";
     bluevein.url = "github:meowrch/BlueVein";
     nixos-millennium.url = "github:re1n0/nixos-millennium/release";
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
     aurelia.url = "github:Drackrath/Aurelia";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 

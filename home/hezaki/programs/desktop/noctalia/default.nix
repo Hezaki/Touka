@@ -57,7 +57,7 @@
             enabled = true
             fill = "surface_container"
             id = "g1"
-            members = [ "brightness", "output_volume", "input_volume", "bluetooth", "network", "battery" ]
+            members = [ "output_volume", "input_volume", "bluetooth", "network", "battery" ]
             opacity = 1.0
             padding = 6.0
 

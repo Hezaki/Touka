@@ -54,6 +54,10 @@
       "ntsync"
     ];
 
+    kernel.sysctl = {
+      "vm.swappiness" = 60;
+    };
+
     tmp.cleanOnBoot = true;
     consoleLogLevel = 0;
   };

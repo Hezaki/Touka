@@ -359,13 +359,6 @@
         }
 
         window-rule {
-          match app-id=r#"Little Zen"#
-          open-on-workspace "0"
-          default-column-width { fixed 1237; }
-          default-window-height { fixed 338; }
-        }
-
-        window-rule {
           match app-id=r#"^org\.keepassxc\.KeePassXC$"#
           block-out-from "screencast" kind="fill"
         }
@@ -382,7 +375,7 @@
 
         window-rule {
           match app-id="Nautilus"
-          match app-id="zen-twilight"
+          match app-id="^zen"
 
           popups {
             geometry-corner-radius 20
@@ -396,24 +389,14 @@
         }
 
         window-rule { 
-          match app-id="zen-twilight"
+          match app-id="^zen"
           open-on-workspace "1"
           default-column-width { proportion 0.8; }
           open-focused false
         }
 
         window-rule {
-          match app-id="zen-twilight" title=r#"Little Zen"#
-          open-floating true
-        }
-
-        window-rule { 
-          match app-id="com.github.th_ch.youtube_music"
-          open-on-workspace "1"
-        }
-
-        window-rule {
-          match app-id="zen-twilight$" title="^Picture-in-Picture$"
+          match app-id="^zen" title="^Picture-in-Picture$"
           open-floating true
           default-column-width { fixed 600; }
           default-window-height { fixed 338; }
@@ -473,18 +456,12 @@
           match app-id="steam_app_1284210"
 
           border {
-              off
+            off
           }
 
           shadow {
-              off
+            off
           }
-        }
-
-        window-rule { 
-          match app-id="music"
-          open-focused false
-          open-on-workspace "1"
         }
 
         window-rule { 
