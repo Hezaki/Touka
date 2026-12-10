@@ -64,11 +64,21 @@ with config.lib.stylix.colors;
           ];
         };
 
+        userChrome = # css
+          ''
+            statuspanel[type="overLink"],
+            #statuspanel[type="overLink"] {
+              right: 0;
+              display: inline;
+            }
+          '';
+
         extensions = {
           force = true;
 
           packages = with pkgs.firefox-addons; [
             clearurls
+            noscript
             privacy-badger17
             return-youtube-dislikes
             sponsorblock

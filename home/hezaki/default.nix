@@ -18,6 +18,7 @@
     packages = with pkgs; [
       # parsec-bin
       # tuba
+      inputs.jes.packages.${pkgs.stdenv.hostPlatform.system}.default
       android-tools
       authenticator
       bleachbit
@@ -34,6 +35,7 @@
       evtest
       foliate
       gcc
+      gcr_4
       gdb
       glibc
       gnome-control-center
@@ -61,6 +63,7 @@
       nixfmt
       nodejs
       onefetch
+      openfreebuds
       piper
       pkg-config
       ppsspp-sdl-wayland

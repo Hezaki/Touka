@@ -43,7 +43,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-    chaotic.url = "https://flakehub.com/f/chaotic-cx/nyx/*.tar.gz";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     stylix.url = "github:nix-community/stylix/release-26.11";
     ts3.url = "github:Jokler/ts3client-noweb-nix";
     nixcord.url = "github:4evy/nixcord";
@@ -54,6 +54,7 @@
     nixos-millennium.url = "github:re1n0/nixos-millennium/release";
     aurelia.url = "github:Drackrath/Aurelia";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    jes.url = "github:ORFLEM/just_enough_shell";
 
     nirinit = {
       url = "github:amaanq/nirinit";

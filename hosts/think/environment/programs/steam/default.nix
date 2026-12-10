@@ -1,12 +1,9 @@
 {
   pkgs,
-  inputs,
   ...
 }:
 
 {
-  imports = with inputs; [ chaotic.vendored.jovian.nixosModules.default ];
-
   programs = {
     gamescope.enable = true;
 
@@ -19,8 +16,6 @@
         extraEnv = {
           PROTON_USE_NTSYNC = 1;
           PROTON_LOCAL_SHADER_CACHE = 1;
-          # WINE_FULLSCREEN_FSR = 1;
-          # WINE_FULLSCREEN_FSR_STRENGTH = 2;
         };
       };
 
@@ -29,14 +24,5 @@
         proton-cachyos-bin_edge
       ];
     };
-  };
-
-  jovian = {
-    steamos = {
-      enableZram = true;
-      enableEarlyOOM = true;
-    };
-
-    hardware.has.amd.gpu = true;
   };
 }

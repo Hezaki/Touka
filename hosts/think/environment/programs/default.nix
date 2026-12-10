@@ -11,6 +11,7 @@
     ./bluevien
     ./clamav
     ./dns-crypt
+    ./earlyoom
     ./flatpak
     ./kanata
     ./nh

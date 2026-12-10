@@ -8,6 +8,7 @@
   imports = with inputs; [
     niri.homeModules.niri
     niri.homeModules.stylix
+    ./autostart
   ];
 
   nixpkgs.overlays = [ inputs.niri.overlays.niri ];
@@ -30,11 +31,6 @@
     config =
       with config.lib.stylix.colors; # kdl
       ''
-        spawn-at-startup "xwayland-satellite"
-        spawn-at-startup "wl-paste" "--watch" "cliphist" "store";
-        spawn-sh-at-startup "Throne -tray"
-        spawn-sh-at-startup "tmux new-session -d -s main $SHELL"
-
         environment {
           DISPLAY ":0"
           QT_QPA_PLATFORMTHEME "xdgdesktopportal"

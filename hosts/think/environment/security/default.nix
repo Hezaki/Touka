@@ -5,5 +5,8 @@
     tpm2.enable = true;
   };
 
-  services.fprintd.enable = false;
+  services = {
+    fprintd.enable = false;
+    gnome.gnome-keyring.enable = true;
+  };
 }
