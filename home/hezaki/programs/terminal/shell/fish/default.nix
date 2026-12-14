@@ -44,7 +44,6 @@
       "tree" = "lsd --tree";
       "df" = "duf";
 
-      "fd" = "fd --absolute-path";
       "vimdiff" = "nvim -d";
 
       "rm" = "gomi";
@@ -64,21 +63,17 @@
       "mpv" = "mpv --loop";
       "fb" = "fastboot";
       "si" = "swayimg";
-      "neofetch" = "fastfetch -c neofetch";
-      "pizdafetch" = "fastfetch -c examples/13";
+      "neofetch" = "fastfetch";
       "viobs" = "vi +'Obsidian quick_switch'";
     };
 
     interactiveShellInit = ''
       set fish_greeting
       fish_vi_key_bindings
+      set -U fifc_custom_fzf_opts --layout=reverse --height=50%
 
-      set -gx FZF_DEFAULT_COMMAND "fd --hidden --strip-cwd-prefix --exclude .git"
-      set -gx FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
-      set -gx FZF_ALT_C_COMMAND "fd --type=d --hidden --strip-cwd-prefix --exclude .git"
-      set -gx FZF_CTRL_T_OPTS "--preview 'bat --color=always -n --line-range :500 {}'"
-      set -gx FZF_ALT_C_OPTS "--preview 'ls | head -200'"
-      set -gx FZF_TMUX_OPTS " -p90%,70% "
+      bind --mode insert \t _fifc
+      bind --mode default \t _fifc
     '';
   };
 }

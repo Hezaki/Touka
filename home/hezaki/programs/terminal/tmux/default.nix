@@ -22,7 +22,6 @@ in
     baseIndex = 1;
     historyLimit = 5000;
     keyMode = "vi";
-    sensibleOnTop = true;
     disableConfirmationPrompt = true;
     customPaneNavigationAndResize = true;
     focusEvents = true;
@@ -44,18 +43,9 @@ in
       set -gq allow-passthrough on
       set -g window-size latest
       set -g aggressive-resize on
+      set -g allow-passthrough on
       set -ga update-environment TERM
       set -ga update-environment TERM_PROGRAM
-
-      set -g status-left-length 90
-      set -g status-right-length 90
-      set -g status-left "#{tmux_mode_indicator}"
-      set -g status-right " #(whoami) "
-
-      set -g @mode_indicator_prefix_prompt " WAIT "
-      set -g @mode_indicator_copy_prompt " COPY "
-      set -g @mode_indicator_sync_prompt " SYNC "
-      set -g @mode_indicator_empty_prompt " TMUX "
 
       set -g default-terminal "tmux-256color"
       set-option -sa terminal-features ',xterm-kitty:RGB'
@@ -76,10 +66,6 @@ in
       set -g pane-active-border-style "fg=#${base03}"
       set -g status-style bg=#${base00}
 
-      set -g @mode_indicator_prefix_mode_style 'bg=#${base00},fg=color13'
-      set -g @mode_indicator_copy_mode_style 'bg=#${base00},fg=color3'
-      set -g @mode_indicator_sync_mode_style 'bg=#${base00},fg=color14'
-      set -g @mode_indicator_empty_mode_style 'bg=#${base00},fg=color4'
     '';
   };
 }

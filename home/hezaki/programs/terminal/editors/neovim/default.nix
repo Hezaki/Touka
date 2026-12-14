@@ -116,7 +116,8 @@
         m("n", "<leader>b", function()
           Snacks.picker.buffers()
         end, { desc = "Buffers" })
-        m("n", "<leader>fb", ":Yazi toggle<CR>", { silent = true, noremap = true })
+        m("n", "<leader>fb", ":Yazi<CR>", { silent = true, noremap = true })
+        m("n", "<leader>oi", ":Opencode open_input<CR>", { silent = true, noremap = true })
         m("n", "<leader>gb", "%", { silent = true, noremap = true })
         m("n", "<leader>r", ":%s/\\<<C-r><C-w>\\>//g<Left><Left>")
         m("n", "<PageDown>", "<S-}>zz")
@@ -225,6 +226,15 @@
             { "nvim-tree/nvim-web-devicons" },
 
             {
+              'sudo-tee/opencode.nvim',
+              opts = {
+                ui = {
+                  position = 'current',
+                },
+              },
+            },
+
+            {
               "saghen/blink.cmp",
               dependencies = { "saghen/blink.lib" },
               opts = {
@@ -280,24 +290,6 @@
             },
 
             {
-              "dont-be-evil-company/jujutsu.nvim",
-              lazy = true,
-              dependencies = { "sindrets/diffview.nvim" },
-              keys = {
-                {
-                  "<leader>gg",
-                  function()
-                    require("jujutsu").open()
-                  end,
-                  desc = "Jujutsu",
-                },
-              },
-              opts = {
-                kind = "floating",
-              },
-            },
-
-            {
               "3rd/image.nvim",
               build = false,
               opts = {
@@ -308,6 +300,12 @@
             {
               "OXY2DEV/markview.nvim",
               lazy = false,
+              opts = {
+                preview = {
+                  filetypes = { "markdown", "opencode_output" },
+                  ignore_buftypes = {},
+                },
+              },
             },
 
             {
@@ -364,15 +362,12 @@
             -- },
 
             {
-              "aveplen/ruscmd.nvim",
-              event = "VeryLazy",
-              opts = {},
-            },
-
-            {
-              "danilamihailov/beacon.nvim",
-              event = "VeryLazy",
-              opts = {},
+              "Wansmer/langmapper.nvim",
+              lazy = false,
+              priority = 1,
+              opts = {
+                hack_keymap = true,
+              },
             },
 
             {
@@ -400,21 +395,6 @@
               event = "VeryLazy",
               opts = { pattern = "*" },
               dependencies = { "nvim-treesitter/nvim-treesitter" },
-            },
-
-            {
-              "glacambre/firenvim",
-              build = ":call firenvim#install(0)",
-              config = function()
-                vim.g.firenvim_config = {
-                  globalSettings = { alt = "all" },
-                  localSettings = {
-                    [".*"] = {
-                      takeover = "never",
-                    },
-                  },
-                }
-              end,
             },
 
             {
@@ -605,7 +585,7 @@
               config = function()
                 local enable = vim.lsp.enable
 
-                local flake_path = "$XDG_CONFIG_HOME/nixos-touka/"
+                local flake_path = vim.fs.root(0, "flake.nix") or vim.fn.getcwd()
 
                 enable("nixd", {
                   cmd = { "nixd" },

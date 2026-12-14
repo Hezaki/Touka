@@ -128,8 +128,8 @@
             default-column-width { proportion 0.8; }
 
             struts {
-              bottom 7
-              top 7
+              bottom 4
+              top 4
               left 40
               right 40
             }

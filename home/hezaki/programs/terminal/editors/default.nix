@@ -1,5 +1,3 @@
 {
-  imports = [
-    ./neovim
-  ];
+  imports = [ ./neovim ];
 }
