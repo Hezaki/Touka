@@ -3,11 +3,13 @@
     ./bat
     ./btop
     ./editors
+    ./fastfetch
     ./fd
     ./fzf
     ./git
     ./jujutsu
     ./lsd
+    ./opencode
     ./pandoc
     ./ripgrep
     ./shell
@@ -19,6 +21,5 @@
     broot.enable = true;
     yt-dlp.enable = true;
     zoxide.enable = true;
-    fastfetch.enable = true;
   };
 }
