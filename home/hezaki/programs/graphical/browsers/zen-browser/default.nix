@@ -78,7 +78,7 @@ with config.lib.stylix.colors;
 
           packages = with pkgs.firefox-addons; [
             clearurls
-            noscript
+            # noscript
             privacy-badger17
             return-youtube-dislikes
             sponsorblock

@@ -40,7 +40,6 @@ in
       set -g status-right-length 50
       set -g status-left-length 20
       set -sa terminal-overrides "*:Tc"
-      set -gq allow-passthrough on
       set -g window-size latest
       set -g aggressive-resize on
       set -g allow-passthrough on

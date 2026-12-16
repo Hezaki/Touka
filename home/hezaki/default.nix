@@ -47,7 +47,7 @@
       kdePackages.kdenlive
       krita
       libnotify
-      libreoffice
+      # libreoffice
       losslesscut-bin
       lua
       lua-language-server

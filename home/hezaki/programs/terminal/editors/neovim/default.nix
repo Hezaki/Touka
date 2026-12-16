@@ -89,6 +89,7 @@
         -- Maps
         vim.g.mapleader = " "
 
+        m("n", "<C-a>", "<C-w>", { remap = false })
         m("n", "<TAB>", ":bn<CR>", { silent = true, noremap = true })
         m("n", "<S-TAB>", ":bp<CR>", { silent = true, noremap = true })
         m("n", "<leader>/", ":nohl<CR>", { silent = true, noremap = true })
@@ -116,7 +117,7 @@
         m("n", "<leader>b", function()
           Snacks.picker.buffers()
         end, { desc = "Buffers" })
-        m("n", "<leader>fb", ":Yazi<CR>", { silent = true, noremap = true })
+        m("n", "<leader>fb", ":Oil<CR>", { silent = true, noremap = true })
         m("n", "<leader>oi", ":Opencode open_input<CR>", { silent = true, noremap = true })
         m("n", "<leader>gb", "%", { silent = true, noremap = true })
         m("n", "<leader>r", ":%s/\\<<C-r><C-w>\\>//g<Left><Left>")
@@ -304,6 +305,7 @@
                 preview = {
                   filetypes = { "markdown", "opencode_output" },
                   ignore_buftypes = {},
+                  modes = { "n", "no", "c", "i" },
                 },
               },
             },
@@ -457,15 +459,16 @@
             },
 
             {
-              "mikavilpas/yazi.nvim",
-              version = "*",
-              event = "VeryLazy",
-              dependencies = {
-                { "nvim-lua/plenary.nvim", lazy = true },
-              },
+              'stevearc/oil.nvim',
               opts = {
-                open_for_directories = false,
+                columns = {
+                  "permissions",
+                  "size",
+                  "mtime",
+                  "icon",
+                },
               },
+              lazy = false,
             },
 
             {

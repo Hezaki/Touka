@@ -7,26 +7,17 @@
       [ "$(tty)" = "/dev/tty1" ] && exec niri-session -l
     '';
 
-    plugins =
-      let
-        p = pkgs.fishPlugins;
-      in
-      [
-        {
-          name = "done";
-          src = p.done.src;
-        }
+    plugins = with pkgs.fishPlugins; [
+      {
+        name = "done";
+        src = done.src;
+      }
 
-        {
-          name = "fifc";
-          src = p.fifc.src;
-        }
-
-        {
-          name = "autopair";
-          src = p.autopair.src;
-        }
-      ];
+      {
+        name = "fifc";
+        src = fifc.src;
+      }
+    ];
 
     shellAbbrs = {
       "l" = "lsd -l";
@@ -65,15 +56,35 @@
       "si" = "swayimg";
       "neofetch" = "fastfetch";
       "viobs" = "vi +'Obsidian quick_switch'";
+      "oc" = "opencode mini";
     };
 
-    interactiveShellInit = ''
-      set fish_greeting
-      fish_vi_key_bindings
-      set -U fifc_custom_fzf_opts --layout=reverse --height=50%
+    interactiveShellInit = # bash
+      ''
+        set fish_greeting
+        fish_vi_key_bindings
+        set -U fifc_custom_fzf_opts --layout=reverse --height=50%
 
-      bind --mode insert \t _fifc
-      bind --mode default \t _fifc
-    '';
+        bind --mode insert \t _fifc
+        bind --mode default \t _fifc
+
+        # Prompt
+        function fish_mode_prompt; end
+
+        function fish_prompt
+          set -l last_status $status
+          set_color blue
+          echo (prompt_pwd)
+          set_color cyan
+          echo -n ' '
+          if test $last_status -eq 0
+            set_color purple
+          else
+            set_color red
+          end
+          echo -n '❯ '
+          set_color normal
+        end
+      '';
   };
 }

@@ -9,7 +9,7 @@
       editor.program = "vi";
       effects.trail-cursor = false;
       padding = 0;
-      navigation.mode = "Tab";
+      navigation.mode = "Plain";
       navigation.use-split = true;
 
       fonts = {
