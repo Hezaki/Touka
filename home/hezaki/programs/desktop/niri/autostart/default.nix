@@ -39,21 +39,5 @@
       };
     };
 
-    tmux-session = {
-      Unit = {
-        Description = "Main tmux session";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-      };
-
-      Service = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        ExecStart = "${pkgs.tmux}/bin/tmux new-session -d -s main";
-        ExecStop = "${pkgs.tmux}/bin/tmux kill-session -t main";
-      };
-
-      Install.WantedBy = [ "graphical-session.target" ];
-    };
   };
 }

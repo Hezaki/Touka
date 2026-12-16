@@ -13,7 +13,6 @@
     ./pandoc
     ./ripgrep
     ./shell
-    ./tmux
     ./yazi
   ];
 

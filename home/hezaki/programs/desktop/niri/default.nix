@@ -474,7 +474,7 @@
 
           Mod+Shift+Slash { show-hotkey-overlay; }
 
-          Mod+Return { spawn-sh "rio -e tmux attach -t main"; }
+          Mod+Return { spawn "rio"; }
 
           XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03+"; }
           XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03-"; }
