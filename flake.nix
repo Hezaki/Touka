@@ -5,32 +5,29 @@
       nixpkgs,
       firefox-addons,
       ts3,
-      flake-parts,
       ...
     }:
 
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      flake = {
-        nixosConfigurations = {
-          think = nixpkgs.lib.nixosSystem {
-            specialArgs = { inherit inputs; };
-            modules = [ ./hosts/think ];
-          };
+    {
+      nixosConfigurations = {
+        think = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [ ./hosts/think ];
         };
+      };
 
-        homeConfigurations = {
-          hezaki = home-manager.lib.homeManagerConfiguration {
-            extraSpecialArgs = { inherit inputs; };
-            pkgs = import nixpkgs {
-              system = "x86_64-linux";
-              overlays = [
-                firefox-addons.overlays.default
-                ts3.overlays.default
-              ];
-            };
-
-            modules = [ ./home/hezaki ];
+      homeConfigurations = {
+        hezaki = home-manager.lib.homeManagerConfiguration {
+          extraSpecialArgs = { inherit inputs; };
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            overlays = [
+              firefox-addons.overlays.default
+              ts3.overlays.default
+            ];
           };
+
+          modules = [ ./home/hezaki ];
         };
       };
 
@@ -40,7 +37,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
-    flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
