@@ -17,8 +17,7 @@
       };
 
       homeConfigurations = {
-        hezaki = home-manager.lib.homeManagerConfiguration {
-          extraSpecialArgs = { inherit inputs; };
+        hezaki = home-manager.lib.homeManagerConfiguration { extraSpecialArgs = { inherit inputs; };
           pkgs = import nixpkgs {
             system = "x86_64-linux";
             overlays = [

@@ -7,9 +7,6 @@
 {
   programs.neovim = {
     enable = true;
-    viAlias = true;
-    vimAlias = true;
-    vimdiffAlias = true;
     defaultEditor = true;
     extraLuaPackages = ps: [ ps.magick ];
     extraPackages = [ pkgs.imagemagick ];
@@ -532,7 +529,7 @@
                   },
 
                   sources = {
-                    zoxide = {},
+                    zoxide = { },
                   },
                 },
               },

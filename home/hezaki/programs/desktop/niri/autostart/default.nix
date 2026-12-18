@@ -1,6 +1,25 @@
 { pkgs, ... }:
+
 {
   systemd.user.services = {
+    nvimclient = {
+      Unit = {
+        Description = "Run Neovim server";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+      };
+
+      Service = {
+        Type = "simple";
+        ExecStart = "${pkgs.neovim}/bin/nvim --headless --listen %h/.cache/nvim/server.pipe";
+        Restart = "on-failure";
+      };
+
+      Install = {
+        WantedBy = [ "default.target" ];
+      };
+    };
+
     throne = {
       Unit = {
         Description = "Run Throne";

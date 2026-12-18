@@ -35,6 +35,8 @@
       "tree" = "lsd --tree";
       "df" = "duf";
 
+      "vi" = "nvim --remote-ui --server $HOME/.cache/nvim/server.pipe";
+      "vim" = "nvim --remote-ui --server $HOME/.cache/nvim/server.pipe";
       "vimdiff" = "nvim -d";
 
       "rm" = "gomi";
