@@ -67,6 +67,7 @@
         fish_vi_key_bindings
         set -U fifc_custom_fzf_opts --layout=reverse --height=50%
 
+        # Binds
         bind --mode insert \t _fifc
         bind --mode default \t _fifc
 
