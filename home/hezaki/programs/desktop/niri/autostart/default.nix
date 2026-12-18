@@ -12,7 +12,7 @@
       Service = {
         Type = "simple";
         ExecStart = "${pkgs.neovim}/bin/nvim --headless --listen %h/.cache/nvim/server.pipe";
-        Restart = "on-failure";
+        Restart = "always";
       };
 
       Install = {
@@ -57,6 +57,5 @@
         WantedBy = [ "graphical-session.target" ];
       };
     };
-
   };
 }
