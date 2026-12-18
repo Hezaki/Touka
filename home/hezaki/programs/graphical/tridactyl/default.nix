@@ -18,6 +18,7 @@ with config.lib.stylix.colors;
           set profiledir /home/hezaki/.config/zen/hqzk/
           set tabsort mru
 
+          unbind d
           bind <space>ff fillcmdline open
           bind <space>b fillcmdline taball
           bind b fillcmdline bmarks -t
