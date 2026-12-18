@@ -115,7 +115,6 @@
           Snacks.picker.buffers()
         end, { desc = "Buffers" })
         m("n", "<leader>fb", ":Oil<CR>", { silent = true, noremap = true })
-        m("n", "<leader>oi", ":Opencode open_input<CR>", { silent = true, noremap = true })
         m("n", "<leader>gb", "%", { silent = true, noremap = true })
         m("n", "<leader>r", ":%s/\\<<C-r><C-w>\\>//g<Left><Left>")
         m("n", "<PageDown>", "<S-}>zz")
@@ -131,8 +130,9 @@
           print("File path copied to clipboard: " .. filePath)
         end)
         m("n", "<M-CR>", function()
-          vim.cmd("terminal")
-          vim.cmd("startinsert")
+          local cmd = vim.cmd
+          cmd("terminal")
+          cmd("startinsert")
         end)
 
         -- Statusline settings
@@ -295,9 +295,8 @@
               lazy = false,
               opts = {
                 preview = {
-                  filetypes = { "markdown", "md", "opencode_output" },
-                  ignore_buftypes = {},
-                  modes = { "n", "no", "c", "i" },
+                  filetypes = { "markdown", "md" },
+                  ignore_buftypes = {}
                 },
               },
             },
