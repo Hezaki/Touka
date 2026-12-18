@@ -9,7 +9,7 @@
     ./git
     ./jujutsu
     ./lsd
-    ./opencode
+    ./pi
     ./pandoc
     ./ripgrep
     ./shell
