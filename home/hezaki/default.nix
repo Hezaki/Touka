@@ -96,13 +96,20 @@
     mangohud.enable = true;
   };
 
-  nixpkgs.config = {
-    allowUnfree = true;
-
-    permittedInsecurePackages = [
-      "electron-28.3.1"
-      "mbedtls-2.28.10"
+  nixpkgs = {
+    overlays = [
+      inputs.firefox-addons.overlays.default
+      inputs.ts3.overlays.default
     ];
+
+    config = {
+      allowUnfree = true;
+
+      permittedInsecurePackages = [
+        "electron-28.3.1"
+        "mbedtls-2.28.10"
+      ];
+    };
   };
 
   nix = {
