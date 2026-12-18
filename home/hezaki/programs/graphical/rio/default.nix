@@ -21,6 +21,14 @@
         shape = "beam";
         blinking = false;
       };
+
+      bindings.keys = [
+        {
+          key = "[";
+          "with" = "control";
+          action = "ToggleVIMode";
+        }
+      ];
     };
   };
 }
