@@ -130,6 +130,10 @@
           vim.fn.setreg("+", filePath)
           print("File path copied to clipboard: " .. filePath)
         end)
+        m("n", "<M-CR>", function()
+          vim.cmd("terminal")
+          vim.cmd("startinsert")
+        end)
 
         -- Statusline settings
         statusline = function()
