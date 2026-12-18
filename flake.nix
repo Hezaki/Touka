@@ -3,11 +3,8 @@
     inputs@{
       home-manager,
       nixpkgs,
-      firefox-addons,
-      ts3,
       ...
     }:
-
     {
       nixosConfigurations = {
         think = nixpkgs.lib.nixosSystem {
@@ -17,15 +14,9 @@
       };
 
       homeConfigurations = {
-        hezaki = home-manager.lib.homeManagerConfiguration { extraSpecialArgs = { inherit inputs; };
-          pkgs = import nixpkgs {
-            system = "x86_64-linux";
-            overlays = [
-              firefox-addons.overlays.default
-              ts3.overlays.default
-            ];
-          };
-
+        hezaki = home-manager.lib.homeManagerConfiguration {
+          extraSpecialArgs = { inherit inputs; };
+          pkgs = import nixpkgs { system = "x86_64-linux"; };
           modules = [ ./home/hezaki ];
         };
       };
@@ -42,7 +33,6 @@
     stylix.url = "github:nix-community/stylix/release-26.11";
     ts3.url = "github:Jokler/ts3client-noweb-nix";
     nixcord.url = "github:4evy/nixcord";
-    vimium-options.url = "github:uimataso/vimium-nixos";
     niri.url = "github:epireyn/niri-flake";
     proxy-suite.url = "github:FUFSoB/proxy-suite-flake";
     bluevein.url = "github:meowrch/BlueVein";
