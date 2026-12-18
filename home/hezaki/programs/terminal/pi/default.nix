@@ -1,5 +1,5 @@
 {
-  programs.pi-condig-agent = {
+  programs.pi-coding-agent = {
     enable = true;
 
     settings = {
