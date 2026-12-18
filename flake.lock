@@ -1108,22 +1108,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_15": {
-      "locked": {
-        "lastModified": 1745930157,
-        "narHash": "sha256-y3h3NLnzRSiUkYpnfvnS669zWZLoqqI6NprtLQ+5dck=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "46e634be05ce9dc6d4db8e664515ba10b78151ae",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1777954456,
@@ -1357,7 +1341,6 @@
         "stylix": "stylix",
         "tmux-tilish": "tmux-tilish",
         "ts3": "ts3",
-        "vimium-options": "vimium-options",
         "zen-browser": "zen-browser"
       }
     },
@@ -1650,24 +1633,6 @@
       "original": {
         "owner": "Jokler",
         "repo": "ts3client-noweb-nix",
-        "type": "github"
-      }
-    },
-    "vimium-options": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_15"
-      },
-      "locked": {
-        "lastModified": 1746118178,
-        "narHash": "sha256-MtIuTMLMF/Cl3MEJwO56rVhtXUtRhZ/i2hG49jcosEE=",
-        "owner": "uimataso",
-        "repo": "vimium-nixos",
-        "rev": "a9e4b051cf944718fd3fbb638bc1c08057507c31",
-        "type": "github"
-      },
-      "original": {
-        "owner": "uimataso",
-        "repo": "vimium-nixos",
         "type": "github"
       }
     },
