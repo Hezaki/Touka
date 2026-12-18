@@ -228,15 +228,6 @@
             { "nvim-tree/nvim-web-devicons" },
 
             {
-              'sudo-tee/opencode.nvim',
-              opts = {
-                ui = {
-                  position = 'current',
-                },
-              },
-            },
-
-            {
               "saghen/blink.cmp",
               dependencies = { "saghen/blink.lib" },
               opts = {
@@ -304,7 +295,7 @@
               lazy = false,
               opts = {
                 preview = {
-                  filetypes = { "markdown", "opencode_output" },
+                  filetypes = { "markdown", "md", "opencode_output" },
                   ignore_buftypes = {},
                   modes = { "n", "no", "c", "i" },
                 },
