@@ -4,6 +4,7 @@
 
     settings = {
       defaultProvider = "openai";
+      defaultModel = "gpt-6-luna";
       packages = [
         "npm:pi-vim"
         "npm:pi-zentui"
@@ -17,10 +18,10 @@
         "components": {
           "editor": {
             "enabled": true,
-            "style": "accent-rail",
+            "style": "minimalist",
             "codexQuota": false,
             "colorSource": "terminal",
-            "borderColorMode": "adaptive",
+            "borderColorMode": "static",
             "modelLabel": "name",
             "viewportIndicators": true,
             "styles": {
