@@ -9,7 +9,7 @@ in
     users = {
       ${user} = {
         isNormalUser = true;
-        initialPassword = passuser;
+        hashedPasswordFile = passuser;
         home = "/home/${user}";
 
         extraGroups = [
@@ -22,7 +22,7 @@ in
       };
 
       root = {
-        initialPassword = passroot;
+        hashedPasswordFile = passroot;
         shell = pkgs.fish;
       };
     };

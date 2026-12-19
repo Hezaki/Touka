@@ -1,4 +1,4 @@
-{ inputs, config, ... }:
+{ inputs, ... }:
 let
   path = "/home/hezaki/.config";
 in
@@ -6,27 +6,16 @@ in
   imports = with inputs; [ sops-nix.nixosModules.sops ];
 
   sops = {
-    defaultSopsFile = /home/hezaki/Downloads/Repository/touka/secrets.yaml;
+    defaultSopsFile = ../../../../../secrets.yaml;
     defaultSopsFormat = "yaml";
     age.keyFile = "${path}/sops/age/keys.txt";
 
     secrets = {
-      "github_token" = { };
-      "passroot" = { };
-      "passuser" = { };
+      "passroot".neededForUsers = true;
+      "passuser".neededForUsers = true;
       "tgwsp-secret" = { };
       "vepen" = { };
       "email" = { };
-    };
-  };
-
-  systemd.services.gh = {
-    script = ''
-      export GITHUB_TOKEN=$(cat ${config.sops.secrets."github_token".path})
-    '';
-
-    serviceConfig = {
-      Type = "oneshot";
     };
   };
 }
