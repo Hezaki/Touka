@@ -1,4 +1,4 @@
-{ inputs, config, ... }:
+{ inputs, ... }:
 
 {
   imports = with inputs; [ determinate.nixosModules.default ];
@@ -7,9 +7,6 @@
   nix = {
     optimise.automatic = true;
     daemonCPUSchedPolicy = "idle";
-    extraOptions = ''
-      !include ${config.sops.secrets."github_token".path}
-    '';
 
     settings = {
       warn-dirty = false;
