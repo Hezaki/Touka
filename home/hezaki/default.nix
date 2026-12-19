@@ -24,8 +24,6 @@
       bleachbit
       bluetui
       bun
-      chafa
-      chafa
       cpu-x
       dtrx
       dua
@@ -47,7 +45,6 @@
       kdePackages.kdenlive
       krita
       libnotify
-      # libreoffice
       losslesscut-bin
       lua
       lua-language-server
@@ -75,7 +72,6 @@
       swaybg
       swayimg
       teamspeak3
-      tesseract
       unrar
       unzip
       varia
