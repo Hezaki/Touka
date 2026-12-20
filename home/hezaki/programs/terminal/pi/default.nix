@@ -5,9 +5,13 @@
     settings = {
       defaultProvider = "openai";
       defaultModel = "gpt-6-luna";
+
       packages = [
         "npm:pi-vim"
         "npm:pi-zentui"
+        "npm:pi-hermes-memory"
+        "npm:pi-web-access"
+        "git:github.com/ahati/pi-ui-enhancement"
       ];
     };
   };
@@ -18,7 +22,7 @@
         "components": {
           "editor": {
             "enabled": true,
-            "style": "minimalist",
+            "style": "accent-rail",
             "codexQuota": false,
             "colorSource": "terminal",
             "borderColorMode": "static",
