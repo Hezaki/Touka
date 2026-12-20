@@ -617,11 +617,11 @@
         "vw": "vw"
       },
       "locked": {
-        "lastModified": 1797693611,
-        "narHash": "sha256-bPFOpl2QsKDilA5Sa2KkXVo4SGhxbY1/Nt8pcNRFHd0=",
+        "lastModified": 1797766501,
+        "narHash": "sha256-Oor1230tEZ0PdHeRZAa20Pj0Il1Y+PZ0zJwyNyLhPxw=",
         "owner": "ORFLEM",
         "repo": "just_enough_shell",
-        "rev": "ae7538abbf8a1392a1bf70bc90a672fd6e2a5da8",
+        "rev": "5af40b5cce3a698ad73817eb8746bf6d6954d513",
         "type": "github"
       },
       "original": {
