@@ -5,6 +5,7 @@
     ./easyeffects
     ./kdeconnect
     ./keepassxc
+    ./kitty
     ./millennium
     ./mpv
     ./prismlauncher
