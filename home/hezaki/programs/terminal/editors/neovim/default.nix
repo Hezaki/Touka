@@ -230,6 +230,12 @@
             { "nvim-tree/nvim-web-devicons" },
 
             {
+               "neo451/feed.nvim",
+               cmd = "Feed",
+               opts = {},
+            },
+
+            {
               "saghen/blink.cmp",
               dependencies = { "saghen/blink.lib" },
               opts = {
