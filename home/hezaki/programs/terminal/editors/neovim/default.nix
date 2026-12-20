@@ -14,15 +14,17 @@
     plugins = with pkgs.vimPlugins; [
       lazy-nvim
       (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
-        p.nix
+        p.bash
+        p.css
+        p.html
+        p.javascript
         p.kdl
         p.lua
-        p.javascript
-        p.css
-        p.bash
-        p.toml
         p.markdown
         p.markdown_inline
+        p.nix
+        p.toml
+        p.xml
       ]))
     ];
 
