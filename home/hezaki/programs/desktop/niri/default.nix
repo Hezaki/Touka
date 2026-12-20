@@ -345,6 +345,8 @@
           clip-to-geometry true
           draw-border-with-background false
           tiled-state true
+          offscreen-fps 5
+          on-xdg-activate "focus"
 
           background-effect {
             xray false
@@ -413,6 +415,7 @@
           match app-id="com.ayugram.desktop"
           open-focused false
           open-on-workspace "2"
+          on-xdg-activate "ignore"
         }
 
 
@@ -461,10 +464,6 @@
         window-rule { 
           match app-id="com.github.wwmm.easyeffects"
           match app-id="io.github.seadve.Mousai"
-        }
-
-        debug {
-          honor-xdg-activation-with-invalid-serial
         }
 
         binds {
