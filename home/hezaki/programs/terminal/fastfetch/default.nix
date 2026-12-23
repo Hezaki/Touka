@@ -1,84 +1,93 @@
+{ config, ... }:
+with config.lib.stylix.colors;
 {
   programs.fastfetch = {
     enable = true;
 
     settings = {
       "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
-      logo = {
-        source = "~/Downloads/StickerLogo/touka.jpg";
-        type = "kitty";
-        padding.right = 2;
-      };
+
       display = {
-        color = "white";
+        color = "#${base07}";
+        separator = " :: ";
+
+        freq = {
+          ndigits = 3;
+          spaceBeforeUnit = "never";
+        };
+
         size = {
           maxPrefix = "MB";
           ndigits = 0;
           spaceBeforeUnit = "never";
         };
-        freq = {
-          ndigits = 3;
-          spaceBeforeUnit = "never";
-        };
       };
+
+      logo = {
+        width = 30;
+        source = "~/Downloads/StickerLogo/touka.jpg";
+        type = "kitty";
+
+        padding.right = 2;
+      };
+
       modules = [
-        "title"
-        "separator"
-        "os"
-        "host"
         {
-          type = "board";
-          key = "Host";
-          condition.succeeded = false;
+          type = "title";
+          format = "{user-name-colored}{#light_red}@{host-name-colored}";
+        }
+
+        {
+          type = "os";
+          key = "System     ";
+        }
+        {
+          type = "host";
+          key = "Host       ";
         }
         {
           type = "kernel";
-          format = "{release}";
+          key = "Kernel     ";
         }
-        "uptime"
+        {
+          type = "uptime";
+          key = "Uptime     ";
+        }
         {
           type = "packages";
-          combined = true;
-        }
-        "shell"
-        {
-          type = "display";
-          compactType = "original";
-          key = "Resolution";
+          key = "Packages   ";
         }
         {
-          type = "de";
-          key = "DE";
+          type = "shell";
+          key = "Shell      ";
+        }
+        {
+          type = "Editor";
+          key = "Editor     ";
+        }
+        {
+          type = "terminal";
+          key = "Terminal   ";
         }
         {
           type = "wm";
-          key = "WM";
-        }
-        "wmtheme"
-        "theme"
-        "icons"
-        "terminal"
-        {
-          type = "terminalfont";
-          format = "{/name}{-}{/}{name}{?size} {size}{?}";
+          key = "Desktop    ";
         }
         {
           type = "cpu";
-          showPeCoreCount = false;
-        }
-        {
-          type = "gpu";
-          key = "GPU";
-          format = "{name}";
+          key = "CPU        ";
         }
         {
           type = "memory";
-          format = "{used} / {total}";
+          key = "Memory     ";
         }
-        "break"
-        "colors"
+
+        {
+          type = "colors";
+          key = "Colors     ";
+          symbol = "circle";
+        }
       ];
     };
   };
-
 }
