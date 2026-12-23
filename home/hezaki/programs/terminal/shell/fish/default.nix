@@ -35,9 +35,11 @@
       "tree" = "lsd --tree";
       "df" = "duf";
 
-      "vi" = "nvim --remote-ui --server $HOME/.cache/nvim/server.pipe";
-      "vim" = "nvim --remote-ui --server $HOME/.cache/nvim/server.pipe";
+      "vi" = "nvim";
+      "vim" = "nvim";
       "vimdiff" = "nvim -d";
+      "oil" = "nvim +'Oil'";
+      "viobs" = "vi +'Obsidian quick_switch'";
 
       "rm" = "gomi";
       "md" = "mkdir -v";
@@ -57,8 +59,6 @@
       "fb" = "fastboot";
       "si" = "swayimg";
       "neofetch" = "fastfetch";
-      "viobs" = "vi +'Obsidian quick_switch'";
-      "oc" = "opencode mini";
     };
 
     interactiveShellInit = # bash
