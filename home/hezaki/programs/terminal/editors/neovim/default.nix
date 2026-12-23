@@ -233,6 +233,11 @@
                "neo451/feed.nvim",
                cmd = "Feed",
                opts = {},
+
+            {
+              "neo451/feed.nvim",
+              cmd = "Feed",
+              opts = {},
             },
 
             {
