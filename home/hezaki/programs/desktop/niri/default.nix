@@ -473,7 +473,7 @@
 
           Mod+Shift+Slash { show-hotkey-overlay; }
 
-          Mod+Return { spawn "rio"; }
+          Mod+Return { spawn "kitty"; }
 
           XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03+"; }
           XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03-"; }
