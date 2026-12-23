@@ -22,7 +22,7 @@
         "components": {
           "editor": {
             "enabled": true,
-            "style": "accent-rail",
+            "style": "minimalist",
             "codexQuota": false,
             "colorSource": "terminal",
             "borderColorMode": "static",
