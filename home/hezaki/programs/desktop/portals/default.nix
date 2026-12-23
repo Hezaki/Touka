@@ -6,7 +6,7 @@
 }:
 
 let
-  terminal = "rio";
+  terminal = "kitty";
   browser = "zen-beta";
   wrapperScript = "${config.home.homeDirectory}/.config/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh";
 in
