@@ -56,7 +56,6 @@
       mousai
       nautilus
       nix-init
-      nixd
       nixfmt
       nodejs
       onefetch

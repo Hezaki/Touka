@@ -1,9 +1,9 @@
 {
   imports = [
     ./cliphist
-    ./dms
+    # ./dms
     ./niri
-    # ./noctalia
+    ./noctalia
     ./portals
     ./swayimg
     ./udiskie
