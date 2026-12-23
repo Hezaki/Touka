@@ -32,6 +32,13 @@ with config.lib.stylix.colors;
           bind <C-G> findnext --search-from-view --reverse
           bind gN findselect
           bind <Space>/ nohlsearch
+
+          "youtube
+          bindurl ^https://www\.youtube\.com/ <space>l js document.querySelector('video').currentTime += 10
+          bindurl ^https://www\.youtube\.com/ <space>h js document.querySelector('video').currentTime -= 10
+          bindurl ^https://www\.youtube\.com/ f hint -c a#video-title
+          bindurl ^https://www\.youtube\.com/ <Space>j js document.querySelector('#segmented-like-bu tton button, like-button-view-model button')?.click()
+          bindurl ^https://www\.youtube\.com/ <Space>k js document.querySelector('#segmented-dislike -button button, dislike-button-view-model button')?.click()
         '';
     };
 
