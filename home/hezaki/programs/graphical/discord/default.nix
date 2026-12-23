@@ -6,13 +6,13 @@
     # "insert-dylib" # Uncomment on macOS
   ];
 
-  programs.nixcord = {
-    enable = true;
-    discord.phoenix = {
-      enable = true;
-      clientMod = "equicord";
-    };
-  };
+  # programs.nixcord = {
+  #   enable = true;
+  #   discord.phoenix = {
+  #     enable = true;
+  #     clientmod = "equicord";
+  #   };
+  # };
   #     clearUrls.enable = true;
   #     mutualGroupDms.enable = true;
   #     blockKrisp.enable = true;
