@@ -9,7 +9,10 @@
     enable = true;
     defaultEditor = true;
     extraLuaPackages = ps: [ ps.magick ];
-    extraPackages = [ pkgs.imagemagick ];
+    extraPackages = with pkgs; [
+      imagemagick
+      nixd
+    ];
 
     plugins = with pkgs.vimPlugins; [
       lazy-nvim
@@ -56,7 +59,6 @@
         o.signcolumn = "yes:1"
         o.clipboard = "unnamedplus"
         o.virtualedit = "block"
-        o.shiftwidth = 2
         o.shiftwidth = 2
         o.cmdheight = 0
         o.numberwidth = 5
@@ -230,9 +232,10 @@
             { "nvim-tree/nvim-web-devicons" },
 
             {
-               "neo451/feed.nvim",
-               cmd = "Feed",
-               opts = {},
+              "delphinus/md-render.nvim",
+              event = "VeryLazy",
+              version = "*",
+            },
 
             {
               "neo451/feed.nvim",
@@ -242,6 +245,7 @@
 
             {
               "saghen/blink.cmp",
+              event = "VeryLazy",
               dependencies = { "saghen/blink.lib" },
               opts = {
                 keymap = {
@@ -298,24 +302,15 @@
             {
               "3rd/image.nvim",
               build = false,
+              event = "VeryLazy",
               opts = {
                 processor = "magick_cli",
               },
             },
 
             {
-              "OXY2DEV/markview.nvim",
-              lazy = false,
-              opts = {
-                preview = {
-                  filetypes = { "markdown", "md" },
-                  ignore_buftypes = {}
-                },
-              },
-            },
-
-            {
               "obsidian-nvim/obsidian.nvim",
+              event = "VeryLazy",
               version = "*",
               opts = {
                 legacy_commands = false,
@@ -361,21 +356,6 @@
               },
             },
 
-            -- {
-            --   "folke/trouble.nvim",
-            --   opts = {},
-            --   cmd = "Trouble",
-            -- },
-
-            {
-              "Wansmer/langmapper.nvim",
-              lazy = false,
-              priority = 1,
-              opts = {
-                hack_keymap = true,
-              },
-            },
-
             {
               "nvim-mini/mini.notify",
               event = "VeryLazy",
@@ -394,13 +374,6 @@
                   winblend = 95,
                 },
               },
-            },
-
-            {
-              "wurli/contextindent.nvim",
-              event = "VeryLazy",
-              opts = { pattern = "*" },
-              dependencies = { "nvim-treesitter/nvim-treesitter" },
             },
 
             {
@@ -464,6 +437,7 @@
 
             {
               'stevearc/oil.nvim',
+              event = "VeryLazy",
               opts = {
                 columns = {
                   "permissions",
@@ -472,7 +446,6 @@
                   "icon",
                 },
               },
-              lazy = false,
             },
 
             {
@@ -543,59 +516,15 @@
             },
 
             {
-              "jmbuhr/otter.nvim",
-              opts = {
-                lsp = {
-                  diagnostic_update_events = { "BufWritePost" },
-                  root_dir = function(_, bufnr)
-                    return vim.fs.root(bufnr or 0, {
-                      ".git",
-                      "_quarto.yml",
-                      "package.json",
-                    }) or vim.fn.getcwd(0)
-                  end,
-                },
-
-                buffers = {
-                  set_filetype = true,
-                  write_to_disk = false,
-                  preambles = {},
-                  postambles = {},
-                  ignore_pattern = {
-                    python = "^(%s*[%%!].*)",
-                  },
-                },
-
-                handle_leading_whitespace = true,
-                extensions = {},
-                debug = false,
-                verbose = {
-                  no_code_found = false,
-                },
-              },
-
-              config = function(_, opts)
-                require("otter").setup(opts)
-
-                vim.api.nvim_create_autocmd("FileType", {
-                  pattern = { "nix", "markdown" },
-                  callback = function()
-                    require("otter").activate()
-                  end,
-                })
-              end,
-            },
-
-            {
               "neovim/nvim-lspconfig",
               event = { "BufReadPre", "BufNewFile" },
               config = function()
-                local enable = vim.lsp.enable
-
                 local flake_path = vim.fs.root(0, "flake.nix") or vim.fn.getcwd()
+                local flake = "builtins.getFlake " .. vim.json.encode(flake_path)
+                local nixos_options = "(" .. flake .. ").nixosConfigurations.think.options"
 
-                enable("nixd", {
-                  cmd = { "nixd" },
+                vim.lsp.config("nixd", {
+                  cmd = { "${pkgs.nixd}/bin/nixd" },
                   filetypes = { "nix" },
                   root_markers = { "flake.nix", ".git" },
                   single_file_support = true,
@@ -609,25 +538,19 @@
                       },
                       options = {
                         nixos = {
-                          expr = string.format(
-                            '(builtins.getFlake ("git+file://%s")).nixosConfigurations.think.options',
-                            flake_path
-                          ),
+                          expr = nixos_options,
                         },
 
-                        home_manager = {
-                          expr = string.format(
-                            '(builtins.getFlake "git+file://%s").nixosConfigurations.think.options.home-manager.users.type.getSubOptions []',
-                            flake_path
-                          ),
+                        ["home-manager"] = {
+                          expr = nixos_options .. ".home-manager.users.type.getSubOptions []",
                         },
                       },
                     },
                   },
                 })
+                vim.lsp.enable("nixd")
 
-                enable("lua_ls", {
-                  capabilities = capabilities,
+                vim.lsp.config("lua_ls", {
                   on_init = function(client)
                     if client.workspace_folders then
                       local path = client.workspace_folders[1].name
@@ -659,6 +582,7 @@
                     Lua = {},
                   },
                 })
+                vim.lsp.enable("lua_ls")
               end,
             },
 
@@ -739,6 +663,7 @@
               },
             },
 
+            -- Theme
             {
               "RRethy/base16-nvim",
               config = function()
