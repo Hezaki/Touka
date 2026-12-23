@@ -20,25 +20,25 @@
 
         [audio]
         colorize_icons = true
-        enable_overdrive = true
         enable_sounds = true
         sound_volume = 0.24999999441206455
 
         [backdrop]
         enabled = true
-        tint_intensity = 0.34999999217689037
+        tint_intensity = 0.3499999921768904
 
         [bar.default]
         border = "surface_container"
         border_width = 1.5
         contact_shadow = true
         end = [ "tray", "media", "keyboard_layout", "group:g1", "notifications" ]
-        margin_edge = 8
-        margin_ends = 250
+        margin_ends = 0
         padding = 10
         position = "left"
-        radius = 80
-        scale = 1.2500000111758709
+        radius = 0
+        radius_bottom_right = 0
+        radius_top_right = 0
+        scale = 1.250000011175871
         start = [ "control-center", "workspaces", "active_window" ]
         thickness = 40
 
@@ -47,8 +47,12 @@
 
             [bar.default.monitor.eDP-1]
             end = [ "tray", "media", "keyboard_layout", "group:g1", "notifications" ]
-            margin_ends = 130
+            margin_edge = 0
+            margin_ends = 0
             padding = 10
+            radius = 0
+            radius_bottom_right = 0
+            radius_top_right = 0
 
             [[bar.default.capsule_group]]
             accordion = false
@@ -80,19 +84,32 @@
             show_events_card = false
 
         [desktop_widgets]
-        enabled = false
         schema_version = 2
-        widget_order = []
+        widget_order = [ "desktop-widget-0000000000000001" ]
 
             [desktop_widgets.grid]
             cell_size = 16
             major_interval = 4
             visible = true
 
-            [desktop_widgets.widget]
+            [desktop_widgets.widget.desktop-widget-0000000000000001]
+            box_height = 0.0
+            box_width = 0.0
+            cx = 960.0
+            cy = 540.0
+            output = "eDP-1"
+            placement_height = 1080.0
+            placement_width = 1920.0
+            rotation = 0.0
+            type = "noctalia/lyrics:desktop"
+
+                [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+                background = false
+                hide_when_idle = true
+                hide_when_no_media = true
 
         [dock]
-        background_opacity = 0.99999997764825821
+        background_opacity = 0.9999999776482582
         border = "surface_container"
         colorize_icons = true
         compositor_blur = false
@@ -310,7 +327,7 @@
         temperature_day = 4000
 
         [notification]
-        background_opacity = 0.84999998100101948
+        background_opacity = 0.8499999810010195
         border_color = "surface_container"
         border_width = 1.5
         colorize_icons = true
@@ -326,7 +343,7 @@
         width = 300
 
         [osd]
-        background_opacity = 0.79999998211860657
+        background_opacity = 0.7999999821186066
         border_color = "surface_container"
         border_width = 1.5
         offset_y = 30
@@ -360,7 +377,7 @@
         browser_position = "center"
 
         [plugins]
-        enabled = []
+        enabled = [ "noctalia/translator" ]
 
         [shell]
         avatar_path = "/home/hezaki/Downloads/Pictures/icon.jpg"
@@ -419,13 +436,16 @@
             border_width = 1.5
             control_center_placement = "floating"
             control_center_position = "center"
+            launcher_position = "center"
             list_item_background = true
             open_near_click_control_center = true
             session_placement = "floating"
             session_position = "center"
+            wallpaper_placement = "floating"
+            wallpaper_position = "center"
 
             [shell.screen_corners]
-            enabled = true
+            size = 1
 
             [shell.screenshot]
             confirm_region = true
@@ -477,7 +497,7 @@
         enabled = false
 
         [theme]
-        builtin = "Noctalia"
+        builtin = "Rosé Pine"
         community_palette = "Oxocarbon"
         custom_palette = "_live_preview"
         mode = "dark"
@@ -522,7 +542,7 @@
         [widget.battery]
         display_mode = "graphic"
         hide_when_full = true
-        scale = 0.60000000000000009
+        scale = 0.6000000000000001
         show_glyph = false
         show_label = false
         show_tooltip = true
@@ -575,7 +595,7 @@
         capsule_radius = 8
         colorize_icons = true
         group_by_workspace = true
-        icon_scale = 0.90000000000000002
+        icon_scale = 0.9
         show_workspace_label = false
         workspace_group_capsule = false
 
@@ -585,7 +605,7 @@
 
         [widget.weather]
         font_family = "JetBrains Mono"
-        font_scale = 0.90000000000000013
+        font_scale = 0.9000000000000001
         interactive = false
         scale = 1.1500000000000001
 
@@ -594,7 +614,7 @@
         colorize_icons = true
         focused_output_only = true
         font_family = "JetBrains Mono"
-        font_scale = 0.97999999999999998
+        font_scale = 0.98
         labels_only_when_occupied = true
         monitors = [ "*" ]
         pill_scale = 0.75
