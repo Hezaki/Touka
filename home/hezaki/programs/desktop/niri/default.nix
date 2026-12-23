@@ -19,7 +19,6 @@
     [
       wl-clipboard
       wl-freeze
-      hyprpicker
       gpu-screen-recorder
       gpu-screen-recorder-gtk
     ];
@@ -112,8 +111,8 @@
             default-column-width { proportion 0.5; }
 
             struts {
-              bottom 4
-              top 4
+              bottom 0
+              top 0
               left 40
               right 40
             }
@@ -128,8 +127,8 @@
             default-column-width { proportion 0.8; }
 
             struts {
-              bottom 4
-              top 4
+              bottom 0
+              top 0
               left 40
               right 40
             }
@@ -178,7 +177,7 @@
         }
 
         layout {
-          gaps 12
+          gaps 10
           always-center-single-column
           center-focused-column "never"
           background-color "#${base00}"
@@ -387,7 +386,7 @@
         window-rule { 
           match app-id="^zen"
           open-on-workspace "1"
-          default-column-width { proportion 0.8; }
+          default-column-width { proportion 0.6; }
           open-focused false
         }
 
@@ -473,7 +472,7 @@
 
           Mod+Shift+Slash { show-hotkey-overlay; }
 
-          Mod+Return { spawn "kitty"; }
+          Mod+Return repeat=false { spawn-sh "kitty -1"; }
 
           XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03+"; }
           XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03-"; }
@@ -488,7 +487,7 @@
           Mod+Minus allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
           Mod+Equal allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
 
-          Mod+P { spawn-sh "hyprpicker -an"; }
+          Mod+P { spawn-sh "noctalia msg color-pick"; }
 
           Mod+W { close-window; }
           Mod+S { toggle-window-floating; }
@@ -535,7 +534,7 @@
           Mod+R { switch-preset-column-width; }
           Mod+Shift+R { switch-preset-window-height; }
           Mod+Ctrl+R { reset-window-height; }
-          Mod+M { maximize-column; }
+          Mod+M { maximize-window-to-edges; }
           Mod+Shift+M { expand-column-to-available-width; }
           Mod+F { fullscreen-window; }
           Mod+Shift+F { toggle-windowed-fullscreen; }
