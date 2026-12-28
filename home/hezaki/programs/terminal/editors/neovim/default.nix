@@ -95,29 +95,23 @@
         m("n", "<S-TAB>", ":bp<CR>", { silent = true, noremap = true })
         m("n", "<leader>/", ":nohl<CR>", { silent = true, noremap = true })
         m("n", "<leader>fg", function()
-          Snacks.picker.grep()
+          FzfLua.grep()
         end)
         m("n", "<leader>ff", function()
-          Snacks.picker.smart()
+          FzfLua.files()
         end)
         m("n", "<leader>fd", function()
-          Snacks.picker.zoxide()
+          FzfLua.zoxide()
         end)
         m("n", "<leader>fu", function()
-          Snacks.picker.undo()
-        end)
-        m("n", "<leader>gg", function()
-          require("jujutsu").open()
-        end, { silent = true, noremap = true })
-        m("n", "<C-A-w>", function()
-          Snacks.bufdelete.invisible()
+          FzfLua.undotree()
         end)
         m("n", "gq", function()
           require("conform").format()
         end, { silent = true, noremap = true })
         m("n", "<leader>b", function()
-          Snacks.picker.buffers()
-        end, { desc = "Buffers" })
+          FzfLua.buffers()
+        end)
         m("n", "<leader>fb", ":Oil<CR>", { silent = true, noremap = true })
         m("n", "<leader>gb", "%", { silent = true, noremap = true })
         m("n", "<leader>r", ":%s/\\<<C-r><C-w>\\>//g<Left><Left>")
@@ -232,18 +226,6 @@
             { "nvim-tree/nvim-web-devicons" },
 
             {
-              "delphinus/md-render.nvim",
-              event = "VeryLazy",
-              version = "*",
-            },
-
-            {
-              "neo451/feed.nvim",
-              cmd = "Feed",
-              opts = {},
-            },
-
-            {
               "saghen/blink.cmp",
               event = "VeryLazy",
               dependencies = { "saghen/blink.lib" },
@@ -309,6 +291,12 @@
             },
 
             {
+              "delphinus/md-render.nvim",
+              event = "VeryLazy",
+              version = "*",
+            },
+
+            {
               "obsidian-nvim/obsidian.nvim",
               event = "VeryLazy",
               version = "*",
@@ -352,26 +340,6 @@
                     m("<leader>fg", "<cmd>Obsidian search<cr>")
                     m("<leader>ft", "<cmd>Obsidian template<cr>")
                   end,
-                },
-              },
-            },
-
-            {
-              "nvim-mini/mini.notify",
-              event = "VeryLazy",
-              opts = {
-                window = {
-                  config = function()
-                    local has_statusline = vim.o.laststatus > 0
-                    local pad = vim.o.cmdheight + (has_statusline and 2 or 0)
-                    return {
-                      anchor = "SE",
-                      col = vim.o.columns,
-                      row = vim.o.lines - pad,
-                      border = "none",
-                    }
-                  end,
-                  winblend = 95,
                 },
               },
             },
@@ -439,79 +407,40 @@
               'stevearc/oil.nvim',
               event = "VeryLazy",
               opts = {
+                default_file_explorer = true,
+                delete_to_trash = false,
+
                 columns = {
                   "permissions",
                   "size",
                   "mtime",
                   "icon",
                 },
+
+                view_options = {
+                  show_hidden = true,
+                },
+
+                preview_win = {
+                  update_on_cursor_moved = true,
+                  preview_method = "fast_scratch",
+                  disable_preview = function(filename)
+                    return false
+                  end,
+                  win_options = {},
+                },
               },
             },
 
             {
-              "nvim-mini/mini.pairs",
-              event = "VeryLazy",
-              config = true,
-            },
-
-            {
-              "nvim-mini/mini.surround",
-              event = "VeryLazy",
-              opts = {},
-            },
-
-            {
-              "folke/snacks.nvim",
-              priority = 1000,
-              lazy = false,
+              "ibhagwan/fzf-lua",
+              event = "VeryLazy";
               opts = {
-                indent = {
-                  enabled = true,
-                },
+                "ivy",
 
-                picker = {
-                  enabled = true,
-
-                  layout = {
-                    preset = "default",
-
-                    layout = {
-                      box = "vertical",
-                      backdrop = false,
-                      row = -1,
-                      width = 0,
-                      height = 0.6,
-                      border = "top",
-                      title = " {title} {live} {flags}",
-                      title_pos = "left",
-                      {
-                        box = "horizontal",
-
-                        {
-                          win = "list",
-                          border = "none",
-                        },
-
-                        {
-                          win = "preview",
-                          title = "{preview}",
-                          width = 0.5,
-                          border = "left",
-                        },
-                      },
-
-                      {
-                        win = "input",
-                        height = 1,
-                        border = "none",
-                      },
-                    },
-                  },
-
-                  sources = {
-                    zoxide = { },
-                  },
-                },
+                fzf_opts = {
+                  ["--layout"] = "default",
+                }
               },
             },
 
@@ -623,6 +552,26 @@
             },
 
             {
+              'nvim-mini/mini.indentscope',
+              version = false,
+              opts = { 
+                symbol = '│',
+              },
+            },
+
+            {
+              "nvim-mini/mini.pairs",
+              event = "VeryLazy",
+              config = true,
+            },
+
+            {
+              "nvim-mini/mini.surround",
+              event = "VeryLazy",
+              opts = { },
+            },
+
+            {
               "echasnovski/mini.cursorword",
               event = "VeryLazy",
               version = false,
@@ -668,7 +617,6 @@
               "RRethy/base16-nvim",
               config = function()
                 require("base16-colorscheme").with_config({
-                  indentblankline = true,
                   notify = true,
                   ts_rainbow = true,
                   illuminate = true,
@@ -700,6 +648,14 @@
 
         -- Correct colors
         local hi = vim.api.nvim_set_hl
+        hi(0, "StatusLine", { bg = "#${base00}" })
+        hi(0, "WinSeparator", { fg = "#${base03}" })
+        hi(0, "LineNr", { fg = "#${base03}" })
+        hi(0, "CodeBlock", { bg = "#${base00}" })
+        hi(0, "Dash", { bg = "#${base00}", bold = true })
+        hi(0, "FloatBorder", { fg = "#${base03}" })
+        hi(0, "MiniIndentscopeSymbol", { fg = "#${base03}" })
+        hi(0, "FzfLuaBorder", { fg = "#${base03}" })
 
         hi(0, "RainbowDelimiterRed", { fg = "#${base08}" })
         hi(0, "RainbowDelimiterYellow", { fg = "#${base09}" })
@@ -708,18 +664,6 @@
         hi(0, "RainbowDelimiterGreen", { fg = "#${base0B}" })
         hi(0, "RainbowDelimiterViolet", { fg = "#${base0E}" })
         hi(0, "RainbowDelimiterCyan", { fg = "#${base0C}" })
-
-        hi(0, "StatusLine", { bg = "#${base00}" })
-        hi(0, "WinSeparator", { fg = "#${base03}" })
-        hi(0, "LineNr", { fg = "#${base03}" })
-        hi(0, "CodeBlock", { bg = "#${base00}" })
-        hi(0, "Dash", { bg = "#${base00}", bold = true })
-        hi(0, "ZenBg", { bg = "#${base00}" })
-
-        hi(0, "FloatBorder", { fg = "#${base03}" })
-        hi(0, "NeogitFloatBorder", { fg = "#${base03}" })
-        hi(0, "IndentLine", { fg = "#${base03}" })
-        hi(0, "IndentLineCurrent", { fg = "#${base04}" })
       '';
   };
 }
