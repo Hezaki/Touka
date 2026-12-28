@@ -292,7 +292,7 @@
 
             {
               'MeanderingProgrammer/render-markdown.nvim',
-              event = "VeryLazy",
+              ft = "markdown",
               opts = {
                 heading = {
                     backgrounds = {},
@@ -349,7 +349,7 @@
                 require("nvim-treesitter").setup()
 
                 vim.api.nvim_create_autocmd("FileType", {
-                  pattern = { "lua", "nix", "json", "css", "bash", "kdl" },
+                  pattern = { "lua", "nix", "json", "css", "bash", "kdl", "markdown" },
                   callback = function(args)
                     pcall(vim.treesitter.start, args.buf)
                   end,
