@@ -12,6 +12,11 @@
         name = "done";
         src = done.src;
       }
+
+      {
+        name = "fzf-fish";
+        src = fzf-fish.src;
+      }
     ];
 
     shellAbbrs = {
@@ -33,7 +38,6 @@
       "vi" = "nvim";
       "vim" = "nvim";
       "vimdiff" = "nvim -d";
-      "viobs" = "vi +'Obsidian quick_switch'";
 
       "rm" = "gomi";
       "md" = "mkdir -v";
@@ -62,21 +66,7 @@
       ''
         set fish_greeting
         fish_vi_key_bindings
-
-        # Fzf completion
-        function fzf_tab
-          set -l fzf_opts \
-            --layout=reverse \
-            --height=50% \
-            --bind 'tab:down,btab:up'
-          set -l dir (fd --max-depth 1 . | fzf $fzf_opts)
-          if test -n "$dir"
-            commandline -i -- (string escape -- "$dir")
-          end
-          commandline -f repaint
-        end
-
-        bind --mode insert \t fzf_tab
+        bind --mode insert \t fzf_complete
 
         # Prompt
         function fish_mode_prompt; end
