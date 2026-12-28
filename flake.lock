@@ -1213,7 +1213,6 @@
         "proxy-suite": "proxy-suite",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
-        "tmux-tilish": "tmux-tilish",
         "ts3": "ts3",
         "vimma": "vimma",
         "zen-browser": "zen-browser"
@@ -1401,22 +1400,6 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
-        "type": "github"
-      }
-    },
-    "tmux-tilish": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1785869423,
-        "narHash": "sha256-hkTTiTBCFGGzFM8W6dZHETXygr9/khyRzHSgsfGGyMA=",
-        "owner": "farzadmf",
-        "repo": "tmux-tilish",
-        "rev": "d526431e96a01853f41d2947d871f21acec76e4e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "farzadmf",
-        "repo": "tmux-tilish",
         "type": "github"
       }
     },
