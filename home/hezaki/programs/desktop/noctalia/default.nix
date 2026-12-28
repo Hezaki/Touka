@@ -22,6 +22,7 @@
         colorize_icons = true
         enable_sounds = true
         sound_volume = 0.24999999441206455
+        spectrum_frame_rate = 30
 
         [backdrop]
         enabled = true
@@ -29,16 +30,16 @@
 
         [bar.default]
         border = "surface_container"
-        border_width = 1.5
+        capsule_thickness = 0.699999988079071
         contact_shadow = true
         end = [ "tray", "media", "keyboard_layout", "group:g1", "notifications" ]
         margin_ends = 0
-        padding = 10
+        padding = 16
         position = "left"
         radius = 0
         radius_bottom_right = 0
         radius_top_right = 0
-        scale = 1.250000011175871
+        scale = 1.2000000104308128
         start = [ "control-center", "workspaces", "active_window" ]
         thickness = 40
 
@@ -67,6 +68,7 @@
 
         [bluetooth]
         connect_when_enabled = true
+        connection_notifications = true
 
         [brightness]
         enable_ddcutil = true
@@ -343,7 +345,6 @@
         width = 300
 
         [osd]
-        background_opacity = 0.7999999821186066
         border_color = "surface_container"
         border_width = 1.5
         offset_y = 30
@@ -453,7 +454,7 @@
 
             [shell.session]
             grid = true
-            grid_columns = 2
+            grid_columns = 4
 
                 [[shell.session.actions]]
                 action = "logout"
@@ -525,10 +526,12 @@
 
         [widget.active_window]
         colorize_icons = true
-        display = "icon_only"
+        empty_label = "~"
+        icon_size = 15
         max_length = 646
         min_length = 325
         scale = 1.05
+        show_empty_label = true
         title_scroll = "always"
 
         [widget.audio_visualizer]
@@ -573,8 +576,10 @@
         glyph = "noctalia"
 
         [widget.media]
+        circular_album_art = true
         hide_when_idle = true
         hide_when_no_media = true
+        rotate_album_art = true
         scale = 1.2
         scroll_repeat = "gesture"
         title_scroll = "always"
