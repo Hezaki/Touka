@@ -434,6 +434,7 @@
 
         window-rule {
           match app-id="steam"
+          geometry-corner-radius 0
           open-focused false
           open-on-workspace "3"
         }
