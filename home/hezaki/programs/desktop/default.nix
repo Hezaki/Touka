@@ -1,7 +1,6 @@
 {
   imports = [
     ./cliphist
-    # ./dms
     ./niri
     ./noctalia
     ./portals

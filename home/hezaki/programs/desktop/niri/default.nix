@@ -111,8 +111,8 @@
             default-column-width { proportion 0.5; }
 
             struts {
-              bottom 0
-              top 0
+              bottom 4
+              top 4
               left 40
               right 40
             }
@@ -393,6 +393,7 @@
         window-rule {
           match app-id="^zen" title="^Picture-in-Picture$"
           open-floating true
+          on-xdg-activate "set-urgent"
           default-column-width { fixed 600; }
           default-window-height { fixed 338; }
           default-floating-position x=16 y=50 relative-to="bottom-left"
@@ -414,7 +415,7 @@
           match app-id="com.ayugram.desktop"
           open-focused false
           open-on-workspace "2"
-          on-xdg-activate "ignore"
+          on-xdg-activate "set-urgent"
         }
 
 
@@ -470,8 +471,8 @@
             release { toggle-overview; }
           }
 
+          Mod+F9 { toggle-touchpad; }
           Mod+Shift+Slash { show-hotkey-overlay; }
-
           Mod+Return repeat=false { spawn-sh "kitty -1"; }
 
           XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.03+"; }
@@ -555,7 +556,7 @@
           }
 
           F12 { spawn-sh "noctalia msg session lock"; }
-          Mod+Shift+Backslash { spawn-sh "noctalia msg panel-toggle session"; }
+          Mod+Backslash { spawn-sh "noctalia msg panel-toggle session"; }
           Mod+Shift+Backspace { spawn-sh "noctalia msg notification-dnd-toggle"; }
           Mod+Backspace { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
           Mod+Shift+D { spawn-sh "noctalia msg panel-toggle clipboard"; }
