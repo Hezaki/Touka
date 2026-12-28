@@ -78,7 +78,6 @@ with config.lib.stylix.colors;
 
           packages = with pkgs.firefox-addons; [
             clearurls
-            # noscript
             privacy-badger17
             return-youtube-dislikes
             sponsorblock
@@ -87,6 +86,7 @@ with config.lib.stylix.colors;
             ultrawideo
             voice-over-translation
             w2g
+            youtube-tweaks
             zen-internet
           ];
 
