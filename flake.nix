@@ -59,6 +59,11 @@
       };
     };
 
+    vimma = {
+      url = "github:vimma-browser/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     helium-browser = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
