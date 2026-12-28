@@ -12,11 +12,6 @@
         name = "done";
         src = done.src;
       }
-
-      {
-        name = "fifc";
-        src = fifc.src;
-      }
     ];
 
     shellAbbrs = {
@@ -38,7 +33,6 @@
       "vi" = "nvim";
       "vim" = "nvim";
       "vimdiff" = "nvim -d";
-      "oil" = "nvim +'Oil'";
       "viobs" = "vi +'Obsidian quick_switch'";
 
       "rm" = "gomi";
@@ -59,21 +53,33 @@
       "fb" = "fastboot";
       "si" = "swayimg";
       "neofetch" = "fastfetch";
+
+      "opts" = "nh search options";
+      "pkgs" = "nh search packages";
     };
 
     interactiveShellInit = # bash
       ''
         set fish_greeting
         fish_vi_key_bindings
-        set -U fifc_custom_fzf_opts --layout=reverse --height=50%
 
-        # Binds
-        bind --mode insert \t _fifc
-        bind --mode default \t _fifc
+        # Fzf completion
+        function fzf_tab
+          set -l fzf_opts \
+            --layout=reverse \
+            --height=50% \
+            --bind 'tab:down,btab:up'
+          set -l dir (fd --max-depth 1 . | fzf $fzf_opts)
+          if test -n "$dir"
+            commandline -i -- (string escape -- "$dir")
+          end
+          commandline -f repaint
+        end
+
+        bind --mode insert \t fzf_tab
 
         # Prompt
         function fish_mode_prompt; end
-
         function fish_prompt
           set -l last_status $status
           set_color blue
