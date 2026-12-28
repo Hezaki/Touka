@@ -18,7 +18,6 @@
     packages = with pkgs; [
       # parsec-bin
       # tuba
-      inputs.jes.packages.${pkgs.stdenv.hostPlatform.system}.default
       android-tools
       authenticator
       bleachbit
@@ -28,21 +27,16 @@
       dtrx
       dua
       duf
-      element-desktop
-      emmet-language-server
       evtest
-      foliate
       gcc
       gcr_4
       gdb
       glibc
       gnome-control-center
       gnome-decoder
-      gnumake
       gomi
-      gopls
+      inputs.jes.packages.${pkgs.stdenv.hostPlatform.system}.default
       jq
-      kdePackages.kdenlive
       krita
       libnotify
       losslesscut-bin
@@ -50,9 +44,7 @@
       lua-language-server
       luajitPackages.jsregexp
       luarocks
-      lunar-client
       lutgen
-      microfetch
       mousai
       nautilus
       nix-init
@@ -60,22 +52,18 @@
       nodejs
       onefetch
       openfreebuds
-      piper
       pkg-config
       ppsspp-sdl-wayland
       prettierd
-      ripdrag
       scrcpy
       sops
       stylua
-      swaybg
       swayimg
       teamspeak3
       unrar
       unzip
       varia
       via
-      vscode-langservers-extracted
       wiremix
       xdg-utils
       xenia-canary
