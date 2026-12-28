@@ -9,11 +9,12 @@
     ./jujutsu
     ./lsd
     ./neovim
-    ./pi
     ./pandoc
+    ./pi
     ./ripgrep
     ./shell
     ./yazi
+    ./zk
   ];
 
   programs = {
