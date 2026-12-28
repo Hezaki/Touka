@@ -1215,6 +1215,7 @@
         "stylix": "stylix",
         "tmux-tilish": "tmux-tilish",
         "ts3": "ts3",
+        "vimma": "vimma",
         "zen-browser": "zen-browser"
       }
     },
@@ -1456,6 +1457,26 @@
       "original": {
         "owner": "Jokler",
         "repo": "ts3client-noweb-nix",
+        "type": "github"
+      }
+    },
+    "vimma": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797913383,
+        "narHash": "sha256-9SfRwogTteyw7YpcWScCNmGWQzXVwa/pXdDbMGjMtVM=",
+        "owner": "vimma-browser",
+        "repo": "nix",
+        "rev": "1a3b60bffa049f83b797ccaeb85a0bfa69174516",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vimma-browser",
+        "repo": "nix",
         "type": "github"
       }
     },
