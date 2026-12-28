@@ -87,7 +87,7 @@
 
         [desktop_widgets]
         schema_version = 2
-        widget_order = [ "desktop-widget-0000000000000001" ]
+        widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-0000000000000002" ]
 
             [desktop_widgets.grid]
             cell_size = 16
@@ -109,6 +109,24 @@
                 background = false
                 hide_when_idle = true
                 hide_when_no_media = true
+
+            [desktop_widgets.widget.desktop-widget-0000000000000002]
+            box_height = 160.0
+            box_width = 400.0
+            cx = 1720.0
+            cy = 720.0
+            output = "DP-2"
+            placement_height = 1440.0
+            placement_width = 3440.0
+            rotation = 0.0
+            type = "label"
+
+                [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+                background = false
+                color = "hover"
+                font_family = "JetBrains Mono"
+                opacity = 1.0
+                title = "Socialisme ou Barbarie"
 
         [dock]
         background_opacity = 0.9999999776482582
@@ -149,10 +167,10 @@
         [lockscreen]
         allow_empty_password = true
         blur_intensity = 0.0
-        edge_smoothness = 0.4999999888241291
         fingerprint = false
         tint_intensity = 0.0
-        transition = [ "melt" ]
+        transition = [ "zoom" ]
+        transition_duration = 800
 
         [lockscreen_widgets]
         enabled = true
@@ -167,7 +185,7 @@
         ]
 
             [lockscreen_widgets.grid]
-            cell_size = 64
+            cell_size = 16
             major_interval = 4
             visible = true
 
@@ -204,7 +222,7 @@
             box_height = 70.0
             box_width = 400.0
             cx = 1720.0
-            cy = 773.68359375
+            cy = 752.0
             output = "DP-2"
             placement_height = 1440.0
             placement_width = 3440.0
@@ -262,7 +280,7 @@
             box_height = 320.0
             box_width = 704.0
             cx = 1720.0
-            cy = 514.68359375
+            cy = 544.0
             output = "DP-2"
             placement_height = 1440.0
             placement_width = 3440.0
@@ -286,7 +304,7 @@
             box_height = 128.0
             box_width = 256.0
             cx = 1720.0
-            cy = 674.68359375
+            cy = 688.0
             output = "DP-2"
             placement_height = 1440.0
             placement_width = 3440.0
@@ -301,7 +319,7 @@
                 center_text = true
                 clock_style = "digital"
                 color = "primary"
-                font_family = ""
+                font_family = "JetBrains Mono"
                 format = "{:%A, %d %B}"
                 shadow = true
                 timezone = ""
@@ -511,6 +529,8 @@
 
         [wallpaper]
         directory = "/home/hezaki/Downloads"
+        favorite = []
+        fill_color = "on_primary"
         per_monitor_directories = true
         transition = [ "zoom" ]
         transition_on_startup = true
