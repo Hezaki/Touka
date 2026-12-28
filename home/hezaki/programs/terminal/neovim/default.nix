@@ -291,57 +291,19 @@
             },
 
             {
-              "delphinus/md-render.nvim",
+              'MeanderingProgrammer/render-markdown.nvim',
               event = "VeryLazy",
-              version = "*",
+              opts = {
+                heading = {
+                    backgrounds = {},
+                },
+              },
             },
 
             {
-              "obsidian-nvim/obsidian.nvim",
-              event = "VeryLazy",
-              version = "*",
-              opts = {
-                legacy_commands = false,
-
-                ui = {
-                  enable = false,
-                },
-
-                workspaces = {
-                  {
-                    name = "main",
-                    path = "~/Downloads/Repository/Notes",
-                  },
-                },
-
-                templates = {
-                  folder = "templates",
-                  date_format = "%Y-%m-%d",
-                  time_format = "%H:%M",
-                },
-
-                daily_notes = {
-                  folder = "daily",
-                  date_format = "%Y-%m-%d",
-                  template = "dailyTemplate.md",
-                },
-
-                callbacks = {
-                  enter_note = function()
-                    local m = function(lhs, rhs, desc, mode)
-                      vim.keymap.set(mode or "n", lhs, rhs, {
-                        buffer = true,
-                        desc = desc,
-                      })
-                    end
-
-                    m("<leader>fo", "<cmd>Obsidian<cr>")
-                    m("<leader>ff", "<cmd>Obsidian quick_switch<cr>")
-                    m("<leader>fg", "<cmd>Obsidian search<cr>")
-                    m("<leader>ft", "<cmd>Obsidian template<cr>")
-                  end,
-                },
-              },
+              "zk-org/zk-nvim",
+              name = "zk",
+              opts = { },
             },
 
             {

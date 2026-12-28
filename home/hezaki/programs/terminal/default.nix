@@ -2,13 +2,13 @@
   imports = [
     ./bat
     ./btop
-    ./editors
     ./fastfetch
     ./fd
     ./fzf
     ./git
     ./jujutsu
     ./lsd
+    ./neovim
     ./pi
     ./pandoc
     ./ripgrep
