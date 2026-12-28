@@ -1,7 +1,7 @@
 {
   imports = [
     ./zen-browser
+    ./vimma
     ./helium
-    ./nyxt
   ];
 }
